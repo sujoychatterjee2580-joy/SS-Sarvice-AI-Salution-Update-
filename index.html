@@ -47,10 +47,22 @@ body.view-open #mainPage{filter:blur(14px) brightness(.4);pointer-events:none;us
 body.view-open{overflow:hidden}
 
 /* HERO */
-.hero{padding:72px 0 68px;text-align:center}
-.hero-emblem{width:124px;height:124px;margin:0 auto 20px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#fde68a,#d97706,#7c3aed);box-shadow:0 0 38px rgba(251,191,36,.4),0 0 60px rgba(124,58,237,.35);animation:emblemFloat 5s ease-in-out infinite}
+.hero{padding:68px 0 68px;text-align:center}
+.hero-emblem{width:124px;height:124px;margin:0 auto 16px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#fde68a,#d97706,#7c3aed);box-shadow:0 0 38px rgba(251,191,36,.4),0 0 60px rgba(124,58,237,.35);animation:emblemFloat 5s ease-in-out infinite}
 .hero-emblem img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000;display:block}
 @keyframes emblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* HERO & FOOTER SOCIAL BUTTONS */
+.hero-socials{display:flex;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.soc-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(167,139,250,.38);color:#fff;backdrop-filter:blur(8px);transition:.25s}
+.soc-pill.fb:hover{background:#1877f2;border-color:#1877f2;transform:translateY(-2px);box-shadow:0 6px 18px rgba(24,119,242,.4)}
+.soc-pill.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:#dc2743;transform:translateY(-2px);box-shadow:0 6px 18px rgba(220,39,67,.4)}
+
+.socials{display:flex;gap:12px;align-items:center}
+.soc-btn{width:40px;height:40px;border-radius:50%;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.4);display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:.25s}
+.soc-btn.fb:hover{background:#1877f2;border-color:#1877f2;transform:translateY(-3px)}
+.soc-btn.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:#dc2743;transform:translateY(-3px)}
+
 .badge{display:inline-block;padding:6px 16px;border:1px solid rgba(167,139,250,.45);background:rgba(124,58,237,.18);border-radius:99px;color:#d8b4fe;font-size:12.5px;font-weight:600;margin-bottom:16px}
 .hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.12;letter-spacing:-1px;max-width:860px;margin:auto}
 .grad{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;color:transparent}
@@ -113,7 +125,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pl);box-shadow:0 0 10
 
 .wa-float{position:fixed;bottom:20px;right:20px;background:var(--wa);color:#052e16;padding:12px 18px;border-radius:99px;font-weight:800;font-size:13.5px;box-shadow:0 8px 20px rgba(37,211,102,.35);z-index:150}
 footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
-.f-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.f-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:16px}
 .legals button{background:none;border:none;color:var(--mut);cursor:pointer;text-decoration:underline;margin-right:14px;font-size:13px}
 
 @media(max-width:880px){
@@ -155,11 +167,24 @@ footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
 <div id="mainPage">
 <main>
 
-<!-- 1. HERO SECTION WITH YOUR REAL LOGO EMBLEM -->
+<!-- 1. HERO SECTION WITH LOGO + DIRECT SOCIAL VISIT BUTTONS -->
 <section class="hero"><div class="container">
 <div class="hero-emblem">
 <img src="./logo.jpg" alt="SS Service AI Solutions Official Logo">
 </div>
+
+<!-- DIRECT FACEBOOK & INSTAGRAM LOGO BUTTONS RIGHT BELOW LOGO -->
+<div class="hero-socials">
+<a href="https://www.facebook.com/share/19oKjy5PeQ/" target="_blank" rel="noopener noreferrer" class="soc-pill fb">
+<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+Facebook Page
+</a>
+<a href="https://www.instagram.com/sssarviceaisalution?knvt=MXVvanB4NzFjZzFocg==" target="_blank" rel="noopener noreferrer" class="soc-pill ig">
+<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+Instagram Profile
+</a>
+</div>
+
 <div class="badge">✨ We Help Businesses Grow Smarter • Digital & AI Solutions</div>
 <h1>Grow Your Business with <span class="grad">Smarter Digital Solutions</span></h1>
 <p>From business websites and digital marketing to custom software tools and AI automation, SS Service AI Solutions helps businesses simplify operations, strengthen their digital presence, and grow smarter.</p>
@@ -266,7 +291,7 @@ footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
 
 </main>
 
-<!-- FOOTER -->
+<!-- FOOTER WITH SOCIAL LOGO BUTTONS -->
 <footer><div class="container">
 <div class="f-top">
 <div style="display:flex;align-items:center;gap:12px">
@@ -276,6 +301,17 @@ footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
 <p style="margin-top:2px">Smart Digital Solutions. Powerful Technology. Better Business Growth.</p>
 </div>
 </div>
+
+<!-- FOOTER SOCIAL ICONS -->
+<div class="socials">
+<a href="https://www.facebook.com/share/19oKjy5PeQ/" target="_blank" rel="noopener noreferrer" class="soc-btn fb" aria-label="Facebook" title="Visit our Facebook Page">
+<svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+</a>
+<a href="https://www.instagram.com/sssarviceaisalution?knvt=MXVvanB4NzFjZzFocg==" target="_blank" rel="noopener noreferrer" class="soc-btn ig" aria-label="Instagram" title="Visit our Instagram Profile">
+<svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+</a>
+</div>
+
 <div class="legals">
 <button onclick="openLegal('p')">Privacy Policy</button>
 <button onclick="openLegal('t')">Terms of Service</button>
