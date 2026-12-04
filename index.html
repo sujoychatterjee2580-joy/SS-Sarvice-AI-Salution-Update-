@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>SS Service AI Solutions | Digital Growth, Marketing & AI Agency</title>
-<meta name="description" content="SS Service AI Solutions helps local and global businesses grow smarter with digital marketing, websites, AI automation, branding, and influencer campaigns.">
+<meta name="description" content="SS Service AI Solutions helps local and global businesses grow smarter with digital marketing, websites, SaaS tools, AI automation, branding, and influencer campaigns.">
 <link rel="icon" type="image/jpeg" href="./logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,10 +35,10 @@ nav{height:74px;display:flex;align-items:center;justify-content:space-between}
 .logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 16px rgba(251,191,36,.45);background:#000;flex-shrink:0}
 .logo-text{font-family:'Cinzel',serif;font-size:17px;font-weight:800;letter-spacing:.5px;line-height:1.15}
 .logo-text span{display:block;font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:2px;background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;color:transparent}
-.nav-links{display:flex;gap:12px;list-style:none;align-items:center}
-.nav-links a,.nav-links button{background:none;border:none;color:#e2e8f0;font-size:13.5px;font-weight:600;cursor:pointer;padding:7px 10px;border-radius:8px;transition:.2s;font-family:inherit}
+.nav-links{display:flex;gap:10px;list-style:none;align-items:center}
+.nav-links a,.nav-links button{background:none;border:none;color:#e2e8f0;font-size:13px;font-weight:600;cursor:pointer;padding:7px 9px;border-radius:8px;transition:.2s;font-family:inherit;white-space:nowrap}
 .nav-links a:hover,.nav-links button:hover,.nav-links button.active{color:#fff;background:rgba(124,58,237,.25)}
-.nav-links .nav-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:9px 16px;box-shadow:0 0 16px rgba(124,58,237,.4)}
+.nav-links .nav-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:9px 15px;box-shadow:0 0 16px rgba(124,58,237,.4)}
 .menu-btn{display:none;background:none;border:1px solid var(--bdr);color:#fff;font-size:20px;padding:5px 10px;border-radius:8px;cursor:pointer}
 
 /* MAIN PAGE & BLUR STATE */
@@ -69,9 +69,10 @@ body.view-open{overflow:hidden}
 .hero p{max-width:690px;margin:18px auto 24px;color:var(--mut);font-size:16.5px}
 .tag-box{max-width:750px;margin:0 auto 28px;padding:13px 18px;border-radius:12px;background:rgba(124,58,237,.15);border:1px solid rgba(167,139,250,.35);font-size:13.5px;color:#f1f5f9}
 .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{padding:13px 24px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;border:none;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit}
+.btn{padding:13px 22px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;border:none;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit}
 .btn-p{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;box-shadow:0 6px 20px rgba(124,58,237,.35)}
 .btn-s{border:1px solid rgba(167,139,250,.38);background:rgba(255,255,255,.04);color:#fff;backdrop-filter:blur(6px)}
+.btn-d{border:1px solid rgba(251,191,36,.45);background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(124,58,237,.22));color:#fde68a;backdrop-filter:blur(6px)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(124,58,237,.45)}
 
 /* SECTIONS & STYLISH CARDS */
@@ -89,6 +90,11 @@ section{padding:72px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .card h3{font-size:19px;margin:10px 0 8px;color:#f8fafc}.card p{color:var(--mut);font-size:13.5px;margin-bottom:14px}
 .link-txt{font-size:13px;font-weight:700;color:var(--pl)}
 .pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(124,58,237,.2);border:1px solid rgba(167,139,250,.38);color:#d8b4fe}
+.pill-soon{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.4);color:#fde68a}
+
+/* SAAS FEATURE BOX INSIDE OVERLAY */
+.saas-highlight{background:linear-gradient(145deg,rgba(124,58,237,.16),rgba(79,70,229,.1));border:1px solid rgba(167,139,250,.4);border-radius:20px;padding:28px;margin-bottom:24px}
+.feat-list{list-style:none;margin:14px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px;color:#e2e8f0}
 
 /* FORMS & FAQ */
 .form-box{background:rgba(12,17,36,.88);backdrop-filter:blur(12px);border:1px solid var(--bdr);border-radius:20px;padding:28px;max-width:780px;margin:auto}
@@ -128,10 +134,10 @@ footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
 .f-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:16px}
 .legals button{background:none;border:none;color:var(--mut);cursor:pointer;text-decoration:underline;margin-right:14px;font-size:13px}
 
-@media(max-width:880px){
+@media(max-width:960px){
 .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:#0a0f22;flex-direction:column;padding:16px;border-bottom:1px solid var(--bdr)}
 .nav-links.show{display:flex}.nav-links a,.nav-links button{width:100%;text-align:left;padding:10px 14px}
-.menu-btn{display:block}.grid3,.grid2,.f-grid{grid-template-columns:1fr}.btns .btn{width:100%}.view-panel{padding:20px}
+.menu-btn{display:block}.grid3,.grid2,.f-grid,.feat-list{grid-template-columns:1fr}.btns .btn{width:100%}.view-panel{padding:20px}
 }
 </style>
 </head>
@@ -146,7 +152,7 @@ footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
 <div class="sticker st4">🌐</div><div class="sticker st5">📈</div><div class="sticker st6">✨</div>
 </div>
 
-<!-- STICKY NAVBAR WITH YOUR REAL LOGO -->
+<!-- STICKY NAVBAR WITH YOUR REAL LOGO & SAAS PRODUCTS IN OVERLAY MENU -->
 <header><div class="container"><nav>
 <a href="#" class="logo" onclick="closeView()">
 <img src="./logo.jpg" alt="SS Service AI Solutions" class="logo-img">
@@ -157,23 +163,24 @@ footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
 <li><a href="#" onclick="closeView()">Home</a></li>
 <li><button onclick="openView('v-about')" id="btn-about">About Us</button></li>
 <li><a href="#services" onclick="closeView()">Services</a></li>
+<li><button onclick="openView('v-saas')" id="btn-saas">SaaS Products</button></li>
 <li><button onclick="openView('v-team')" id="btn-team">Leadership & Team</button></li>
 <li><button onclick="openView('v-network')" id="btn-network">Join & Referral</button></li>
 <li><a href="#contact" class="nav-btn" onclick="closeView()">Free Consultation</a></li>
 </ul>
 </nav></div></header>
 
-<!-- MAIN SCROLLING PAGE -->
+<!-- MAIN SCROLLING PAGE (DIGITAL PRODUCTS OUTSIDE) -->
 <div id="mainPage">
 <main>
 
-<!-- 1. HERO SECTION WITH LOGO + DIRECT SOCIAL VISIT BUTTONS -->
+<!-- 1. HERO SECTION WITH LOGO + SOCIALS + DIGITAL PRODUCTS BUTTON OUTSIDE -->
 <section class="hero"><div class="container">
 <div class="hero-emblem">
 <img src="./logo.jpg" alt="SS Service AI Solutions Official Logo">
 </div>
 
-<!-- DIRECT FACEBOOK & INSTAGRAM LOGO BUTTONS RIGHT BELOW LOGO -->
+<!-- DIRECT FACEBOOK & INSTAGRAM LOGO BUTTONS -->
 <div class="hero-socials">
 <a href="https://www.facebook.com/share/19oKjy5PeQ/" target="_blank" rel="noopener noreferrer" class="soc-pill fb">
 <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
@@ -189,22 +196,37 @@ Instagram Profile
 <h1>Grow Your Business with <span class="grad">Smarter Digital Solutions</span></h1>
 <p>From business websites and digital marketing to custom software tools and AI automation, SS Service AI Solutions helps businesses simplify operations, strengthen their digital presence, and grow smarter.</p>
 <div class="tag-box">💡 <strong>One Unified Ecosystem:</strong> Understand your business needs first, get practical technology recommendations, and launch tailored solutions with transparent execution.</div>
+
+<!-- DIGITAL PRODUCTS KEPT OUTSIDE IN MAIN HERO + SCROLLING SECTION -->
 <div class="btns">
 <a href="#contact" class="btn btn-p">Get a Free Consultation →</a>
+<a href="https://superprofile.bio/sssarviceaisolution" target="_blank" rel="noopener noreferrer" class="btn btn-d">🛍️ Digital Products Store ↗</a>
 <a href="#services" class="btn btn-s">Explore Core Services</a>
 </div>
 </div></section>
 
-<!-- 2. CORE VALUE -->
-<section><div class="container">
+<!-- 2. DIGITAL PRODUCTS SHOWCASE (OUTSIDE ON MAIN SCROLLING PAGE) -->
+<section id="digital-products"><div class="container">
 <div class="sec-hd">
-<h2>Technology & Digital Solutions for Modern Businesses</h2>
-<p>We focus on solving real operational and marketing problems for local shops, startups, and growing brands.</p>
+<h2>Digital Products & Instant Resources</h2>
+<p>Ready-to-use AI prompt bundles, step-by-step marketing guides, and printable digital resources available directly from our official store.</p>
 </div>
 <div class="grid3">
-<div class="card"><div><span class="pill">Practical Approach</span><h3>Business-Focused Solutions</h3><p>We evaluate what your business actually needs before recommending any website, marketing campaign, or custom tool.</p></div></div>
-<div class="card"><div><span class="pill">Unified Services</span><h3>All Digital Growth Under One Roof</h3><p>Combine web development, social media, AI workflows, creative design, and influencer campaigns seamlessly.</p></div></div>
-<div class="card"><div><span class="pill">Clear Process</span><h3>Transparent Communication</h3><p>Honest project scope, clear timelines, and customized solutions built for long-term business growth.</p></div></div>
+<div class="card">
+<div><span class="pill">AI Prompt Bundles</span><h3>Pro AI Prompt Packs</h3><p>Structured, high-output prompts for ChatGPT, Claude, content creation, ads, and daily business productivity.</p></div>
+<a href="https://superprofile.bio/sssarviceaisolution" target="_blank" rel="noopener noreferrer" class="link-txt">Browse Prompt Packs ↗</a>
+</div>
+<div class="card">
+<div><span class="pill">Growth E-Books & Guides</span><h3>Digital Marketing & AI Guides</h3><p>Actionable step-by-step playbooks covering Facebook Ads, AI workflows, and digital income systems.</p></div>
+<a href="https://superprofile.bio/sssarviceaisolution" target="_blank" rel="noopener noreferrer" class="link-txt">Explore Guides ↗</a>
+</div>
+<div class="card" style="background:linear-gradient(145deg,rgba(251,191,36,.1),rgba(124,58,237,.14))">
+<div><span class="pill pill-soon">Official Digital Store</span><h3>Visit Complete Product Store</h3><p>Explore all digital downloads, learning workbooks, and instant resources—or message us directly for bulk/custom inquiries.</p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<a href="https://superprofile.bio/sssarviceaisolution" target="_blank" rel="noopener noreferrer" class="link-txt">Open Storefront ↗</a>
+<a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solutions,%20I%20have%20an%20inquiry%20about%20your%20Digital%20Products." target="_blank" rel="noopener noreferrer" class="link-txt" style="color:#38bdf8">💬 Inquire on WhatsApp</a>
+</div>
+</div>
 </div>
 </div></section>
 
@@ -220,7 +242,12 @@ Instagram Profile
 <div class="card s-card" onclick="openSvc('ai')"><div><div style="font-size:30px">🤖</div><h3>C. AI Solutions</h3><p>AI automation, custom AI agents, smart business workflows, and AI-assisted content creation.</p></div><span class="link-txt">Explore 5 Solutions →</span></div>
 <div class="card s-card" onclick="openSvc('crt')"><div><div style="font-size:30px">🎨</div><h3>D. Creative Services</h3><p>Logo design, brand identity, graphic design, social media creatives, and reels/promotional video editing.</p></div><span class="link-txt">Explore 6 Solutions →</span></div>
 <div class="card s-card" onclick="openSvc('inf')"><div><div style="font-size:30px">🌟</div><h3>E. Influencer Marketing</h3><p>Influencer discovery, campaign planning, creator collaborations, UGC content, and brand promotions.</p></div><span class="link-txt">Explore 5 Solutions →</span></div>
-<div class="card" style="background:linear-gradient(145deg,rgba(124,58,237,.18),rgba(79,70,229,.12))"><div><span class="pill">Custom Business Idea</span><h3>Need a Tailored Digital Setup?</h3><p>Every business is unique. Tell us your goal and we will design a custom digital & technology setup internally for your brand.</p></div><a href="#contact" class="link-txt">Discuss Your Project →</a></div>
+<div class="card" style="background:linear-gradient(145deg,rgba(124,58,237,.18),rgba(79,70,229,.12))"><div><span class="pill">Explore Internal Pages</span><h3>SaaS Products, Team & Careers</h3><p>Check out our business SaaS software suite, meet our leadership team, or join our skilled partner network.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onclick="openView('v-saas')" class="link-txt" style="background:none;border:none;cursor:pointer">💻 SaaS Products →</button>
+<button onclick="openView('v-team')" class="link-txt" style="background:none;border:none;cursor:pointer">👥 Our Team →</button>
+</div>
+</div>
 </div>
 </div></section>
 
@@ -237,11 +264,12 @@ Instagram Profile
 <div class="card"><div><span class="pill">STEP 04</span><h3>Implement the Service</h3><p>Our team executes the setup, creatives, campaigns, or custom software deployment smoothly.</p></div></div>
 <div class="card"><div><span class="pill">STEP 05</span><h3>Support & Improve</h3><p>Continuous monitoring, transparent reporting, and ongoing improvements as your business grows.</p></div></div>
 <div class="card" style="justify-content:center;align-items:flex-start">
-<h3 style="margin-top:0">Meet Our People & Network</h3>
-<p>Explore our leadership team or apply to collaborate as a skilled partner or referral associate.</p>
+<h3 style="margin-top:0">Explore Our Ecosystem</h3>
+<p>View our SaaS software products, leadership profiles, or apply to collaborate with us.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button onclick="openView('v-team')" class="btn btn-s" style="padding:9px 14px;font-size:13px">👥 Leadership & Team</button>
-<button onclick="openView('v-network')" class="btn btn-s" style="padding:9px 14px;font-size:13px">🤝 Join & Referral</button>
+<button onclick="openView('v-saas')" class="btn btn-s" style="padding:8px 12px;font-size:12.5px">💻 SaaS Products</button>
+<button onclick="openView('v-team')" class="btn btn-s" style="padding:8px 12px;font-size:12.5px">👥 Team</button>
+<button onclick="openView('v-network')" class="btn btn-s" style="padding:8px 12px;font-size:12.5px">🤝 Careers</button>
 </div>
 </div>
 </div>
@@ -251,7 +279,7 @@ Instagram Profile
 <section id="contact"><div class="container">
 <div class="sec-hd">
 <h2>Let's Build Something Better for Your Business</h2>
-<p>Share your requirement below for a Free Consultation or custom solution discussion directly on WhatsApp.</p>
+<p>Share your requirement below for a Free Consultation, SaaS Demo, or Digital Product inquiry directly on WhatsApp.</p>
 </div>
 <div class="form-box">
 <form onsubmit="sendClient(event)">
@@ -260,10 +288,12 @@ Instagram Profile
 <div class="fg"><label>Phone / WhatsApp Number *</label><input id="bPhone" required placeholder="e.g. 9876543210"></div>
 <div class="fg"><label>Email Address (Optional)</label><input type="email" id="bEmail" placeholder="you@business.com"></div>
 <div class="fg"><label>Business Name *</label><input id="bBiz" required placeholder="Your company or shop name"></div>
-<div class="fg full"><label>Interested Area / Service *</label>
+<div class="fg full"><label>Interested Area / Product *</label>
 <select id="bSvc" required>
 <option value="">-- Select an Option --</option>
 <option>Free Business Consultation</option>
+<option>SaaS Product Inquiry / Demo (AttendPulse & Others)</option>
+<option>Digital Products & Prompt Bundles Inquiry</option>
 <option>Software, Website & Custom Business Tools</option>
 <option>Digital Marketing & Lead Generation</option>
 <option>AI Automation & Smart Workflows</option>
@@ -283,8 +313,8 @@ Instagram Profile
 <section id="faq" style="border-bottom:none"><div class="container">
 <div class="sec-hd"><h2>Frequently Asked Questions</h2></div>
 <div class="faq-list">
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>What types of businesses do you work with?</span><span>+</span></button><div class="faq-a">We work with local businesses in West Bengal, startups and SMEs across India, and international clients looking for websites, custom business software, digital marketing, and AI automation.</div></div>
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>How do I know which digital solution is right for my business?</span><span>+</span></button><div class="faq-a">Start with a Free Consultation using the form above. We analyze your current business workflow and recommend only practical tools and marketing strategies that fit your goals.</div></div>
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>What types of businesses do you work with?</span><span>+</span></button><div class="faq-a">We work with local businesses in West Bengal, startups and SMEs across India, and international clients looking for websites, SaaS software, digital marketing, and AI automation.</div></div>
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>Where can I check your SaaS software products?</span><span>+</span></button><div class="faq-a">Click on <strong>SaaS Products</strong> in the top navigation menu to view AttendPulse (Smart Attendance Management) and our upcoming software products, or request a direct demo via WhatsApp.</div></div>
 <div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>How can I join as a team collaborator or referral partner?</span><span>+</span></button><div class="faq-a">Click on <strong>Join & Referral</strong> in the top menu to view our 10 network roles, read the referral program rules, and submit your application. All terms are confirmed transparently after review.</div></div>
 </div>
 </div></section>
@@ -322,11 +352,15 @@ Instagram Profile
 </div></footer>
 </div>
 
-<!-- OVERLAY VIEWS (ABOUT, LEADERSHIP TEAM, JOIN NETWORK & REFERRAL) -->
+<!-- =========================================================
+     OVERLAY VIEWS (ABOUT, SAAS PRODUCTS, TEAM, CAREERS)
+     ========================================================= -->
+
+<!-- OVERLAY 1: ABOUT US -->
 <div class="view-overlay" id="v-about" onclick="if(event.target===this)closeView()">
 <div class="container"><div class="view-panel">
 <div class="view-top"><span class="pill">🏢 About SS Service AI Solutions</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
-<div class="sec-hd"><h2>We Help Businesses Grow Smarter</h2><p>SS Service AI Solutions is a digital solutions and technology-focused company working across custom software tools, website development, digital marketing, social media management, AI automation, creative production, and influencer marketing.</p></div>
+<div class="sec-hd"><h2>We Help Businesses Grow Smarter</h2><p>SS Service AI Solutions is a digital solutions and technology-focused company working across SaaS software, website development, digital marketing, social media management, AI automation, creative production, and influencer marketing.</p></div>
 <div class="grid2" style="margin-bottom:20px">
 <div class="card"><h3>🎯 Our Vision</h3><p>To make modern digital technology, practical business software, and smart marketing solutions accessible to businesses and entrepreneurs everywhere.</p></div>
 <div class="card"><h3>🚀 Our Mission</h3><p>To help businesses improve their digital presence, simplify repetitive manual work, and use technology effectively for sustainable growth.</p></div>
@@ -334,22 +368,68 @@ Instagram Profile
 <div class="grid3">
 <div class="card"><h3>Our Working Philosophy</h3><p>Understand the business first, identify the actual bottleneck, recommend a practical solution, and deliver work transparently.</p></div>
 <div class="card"><h3>Our Service Ecosystem</h3><p>An integrated network of software builders, marketers, creative editors, and AI specialists working together under unified standards.</p></div>
-<div class="card"><h3>Custom Solution Approach</h3><p>Instead of one-size-fits-all templates, we tailor software tools, automation workflows, and campaigns internally to match each client's business model.</p></div>
+<div class="card"><h3>Custom Solution Approach</h3><p>Instead of one-size-fits-all templates, we tailor software tools, automation workflows, and campaigns to match each client's business model.</p></div>
 </div>
 </div></div></div>
 
+<!-- OVERLAY 2: SAAS PRODUCTS (INSIDE PAGE SECTION AS REQUESTED) -->
+<div class="view-overlay" id="v-saas" onclick="if(event.target===this)closeView()">
+<div class="container"><div class="view-panel">
+<div class="view-top"><span class="pill">💻 SaaS Products & Business Software</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
+<div class="sec-hd">
+<h2>Our SaaS Product Suite</h2>
+<p>Smart, lightweight software tools built to help small offices, shops, clinics, and service businesses operate efficiently.</p>
+</div>
+
+<!-- FEATURED LIVE SAAS PRODUCT -->
+<div class="saas-highlight">
+<span class="pill">Live Demo / Beta Available</span>
+<h3 style="font-size:24px;margin:10px 0 8px">1. AttendPulse — Smart Attendance Management</h3>
+<p style="color:var(--mut);font-size:14.5px">An attendance management solution designed to help small offices, retail shops, restaurants, salons, and agencies manage employee attendance, check-in/check-out records, and attendance reports efficiently.</p>
+<ul class="feat-list">
+<li>✓ QR-Based Check-In / Check-Out</li>
+<li>✓ Digital Employee Records</li>
+<li>✓ Daily & Monthly Attendance Logs</li>
+<li>✓ Clean Attendance Reports</li>
+</ul>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="https://attendanceemploy.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-p">🚀 Open Live Demo ↗</a>
+<a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solutions,%20I%20want%20a%20Demo%20and%20pricing%20details%20for%20AttendPulse%20Attendance%20SaaS." target="_blank" rel="noopener noreferrer" class="btn btn-s">💬 Inquire / Request Demo on WhatsApp</a>
+</div>
+</div>
+
+<!-- COMING SOON SAAS PRODUCTS LIST -->
+<h3 style="font-size:19px;margin-bottom:14px;color:#e9d5ff">Planned Industry SaaS Products (Coming Soon)</h3>
+<div class="grid3">
+<div class="card">
+<div><span class="pill pill-soon">Coming Soon</span><h3>2. Salon Appointment Booking Software</h3><p>Manage customer time slots, stylist schedules, automated reminders, and service billing effortlessly.</p></div>
+<a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solutions,%20I%20am%20interested%20in%20the%20upcoming%20Salon%20Appointment%20Booking%20Software." target="_blank" rel="noopener noreferrer" class="link-txt">💬 Early Inquiry on WhatsApp →</a>
+</div>
+<div class="card">
+<div><span class="pill pill-soon">Coming Soon</span><h3>3. Restaurant QR Menu & Ordering System</h3><p>Contactless table QR menus, instant digital ordering, and simplified kitchen/counter order flow.</p></div>
+<a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solutions,%20I%20am%20interested%20in%20the%20upcoming%20Restaurant%20QR%20Menu%20%26%20Ordering%20System." target="_blank" rel="noopener noreferrer" class="link-txt">💬 Early Inquiry on WhatsApp →</a>
+</div>
+<div class="card">
+<div><span class="pill pill-soon">Coming Soon</span><h3>4. Doctor Appointment Booking System</h3><p>Easy patient token booking, clinic queue management, and automated visit confirmations.</p></div>
+<a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solutions,%20I%20am%20interested%20in%20the%20upcoming%20Doctor%20Appointment%20Booking%20System." target="_blank" rel="noopener noreferrer" class="link-txt">💬 Early Inquiry on WhatsApp →</a>
+</div>
+</div>
+</div></div></div>
+
+<!-- OVERLAY 3: LEADERSHIP & TEAM -->
 <div class="view-overlay" id="v-team" onclick="if(event.target===this)closeView()">
 <div class="container"><div class="view-panel">
 <div class="view-top"><span class="pill">👥 Leadership & Core Team</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
 <div class="sec-hd"><h2>Meet Our Leadership</h2><p>Tap on any team card to view their profile biodata and guiding quote.</p></div>
 <div class="team-grid">
-<div class="card t-card" onclick="openTeam('ceo')"><div class="avatar">SC</div><div><span class="pill">Founder & CEO</span><h3>Sujoy Chatterjee</h3><p>Leading digital solutions, custom software systems & AI business automation.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="card t-card" onclick="openTeam('ceo')"><div class="avatar">SC</div><div><span class="pill">Founder & CEO</span><h3>Sujoy Chatterjee</h3><p>Leading digital solutions, SaaS architecture & AI business automation.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
 <div class="card t-card" onclick="openTeam('sales')"><div class="avatar">SR</div><div><span class="pill">Senior Sales Manager</span><h3>Sachin Rakshit</h3><p>Managing client consultations, business onboarding & tailored solutions.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
 <div class="card t-card" onclick="openTeam('mkt_mgr')"><div class="avatar">SR</div><div><span class="pill">Marketing Manager</span><h3>Suman Rana</h3><p>Directing brand campaigns, influencer strategy & digital growth.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
 <div class="card t-card" onclick="openTeam('tech')"><div class="avatar">AI</div><div><span class="pill">Tech & Creative Ops</span><h3>Core Execution Squad</h3><p>Developers, video editors, designers & automation specialists.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
 </div>
 </div></div></div>
 
+<!-- OVERLAY 4: JOIN OUR NETWORK & REFERRAL PROGRAM -->
 <div class="view-overlay" id="v-network" onclick="if(event.target===this)closeView()">
 <div class="container"><div class="view-panel">
 <div class="view-top"><span class="pill">🤝 Join Our Network & Referral Program</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
@@ -458,7 +538,7 @@ soft:{t:"💻 A. Software & Technology",s:"Custom software solutions & websites 
 ["Website Development","Fast, mobile-responsive corporate & local business websites"],
 ["Custom Web Applications","Tailored portals, booking flows & internal tools built for your brand"],
 ["Business Management Tools","Employee attendance, digital catalogs & operational trackers"],
-["Internal Business Software","Custom software modules configured privately for client operations"],
+["SaaS Software Solutions","Ready & custom business software like AttendPulse"],
 ["Business Automation Solutions","Connect forms, WhatsApp & daily operations seamlessly"]
 ]},
 mkt:{t:"📈 B. Digital Marketing",s:"Targeted campaigns designed to build visibility and generate genuine customer inquiries.",i:[
@@ -497,7 +577,7 @@ const TEAM={
 ceo:{
 name:"Sujoy Chatterjee",
 role:"Founder & CEO",
-bio:"Founder of SS Service AI Solutions, leading digital transformation, custom business software architecture, and AI-driven solutions for Indian and international clients.",
+bio:"Founder of SS Service AI Solutions, leading digital transformation, SaaS product architecture (AttendPulse), and AI-driven solutions for Indian and international clients.",
 quote:"“সঠিক প্রযুক্তি এবং স্বচ্ছ পরিকল্পনার মাধ্যমে প্রতিটি ব্যবসাকে আরও স্মার্ট ও গতিশীল করে তোলাই আমাদের মূল লক্ষ্য।”"
 },
 sales:{
@@ -542,7 +622,7 @@ document.getElementById("teamModal").classList.add("open");
 
 function openLegal(t){
 const L={
-p:["🔒 Privacy Policy","SS Service AI Solutions collects contact information solely to respond to your consultation or network inquiries. Submissions are transmitted directly via WhatsApp and are never sold to third parties."],
+p:["🔒 Privacy Policy","SS Service AI Solutions collects contact information solely to respond to your consultation, SaaS demo, or network inquiries. Submissions are transmitted directly via WhatsApp and are never sold to third parties."],
 t:["📜 Terms of Service","All project scopes, timelines, and pricing are finalized transparently prior to commencement. Network and Referral Partner applications are subject to review; submission does not constitute automatic employment or guaranteed compensation."],
 s:["🛡️ Security & Safe Access","We never request personal passwords for your social media or Google accounts. Client assets are managed strictly via official Partner/Admin permissions. Always verify our official WhatsApp (+91 9242459144)."]
 };
@@ -555,12 +635,12 @@ const clean=s=>s.replace(/[<>]/g,"").trim();
 
 function sendClient(e){
 e.preventDefault();
-const t=`*NEW BUSINESS INQUIRY (SS SERVICE AI)*%0A`+
+const t=`*NEW BUSINESS / PRODUCT INQUIRY (SS SERVICE AI)*%0A`+
 `Name: ${encodeURIComponent(clean(bName.value))}%0A`+
 `Phone: ${encodeURIComponent(clean(bPhone.value))}%0A`+
 `Email: ${encodeURIComponent(clean(bEmail.value)||"Not provided")}%0A`+
 `Business: ${encodeURIComponent(clean(bBiz.value))}%0A`+
-`Area: ${encodeURIComponent(bSvc.value)}%0A`+
+`Interested In: ${encodeURIComponent(bSvc.value)}%0A`+
 `Message: ${encodeURIComponent(clean(bMsg.value))}`;
 window.open(`https://wa.me/${WA}?text=${t}`,"_blank");
 }
