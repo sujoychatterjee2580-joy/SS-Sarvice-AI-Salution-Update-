@@ -2,18 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SS Service AI Solution | Digital Growth & Influencer Marketing Agency</title>
+<title>SS Service AI Solution | Digital Growth & Influencer Agency</title>
 <style>
-:root{--bg:#070b18;--card:rgba(255,255,255,.05);--bdr:rgba(255,255,255,.1);--pri:#7c3aed;--pl:#a78bfa;--mut:#a3adc2;--wa:#25d366}
+:root{--bg:#070b18;--card:rgba(255,255,255,.05);--bdr:rgba(255,255,255,.12);--pri:#7c3aed;--pl:#a78bfa;--mut:#a3adc2;--wa:#25d366}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:#fff;line-height:1.55;overflow-x:hidden}
 a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:99;background:rgba(7,11,24,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr)}
+
+/* NAVBAR */
+header{position:sticky;top:0;z-index:100;background:rgba(7,11,24,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--bdr)}
 nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:19px;font-weight:800}.logo span{color:var(--pl)}
-.nav-links{display:flex;gap:20px;list-style:none;font-size:14px;align-items:center}
-.nav-btn,.btn-p{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-weight:700;border-radius:10px}
-.nav-btn{padding:9px 16px}.menu-btn{display:none;background:none;border:1px solid var(--bdr);color:#fff;font-size:20px;padding:5px 10px;border-radius:8px}
+.logo{font-size:19px;font-weight:800;cursor:pointer}.logo span{color:var(--pl)}
+.nav-links{display:flex;gap:18px;list-style:none;font-size:13.5px;align-items:center}
+.nav-links a,.nav-links button{background:none;border:none;color:#d5d9e8;font-size:13.5px;font-weight:600;cursor:pointer;padding:6px 10px;border-radius:8px;transition:.2s}
+.nav-links a:hover,.nav-links button:hover,.nav-links button.active{color:#fff;background:rgba(124,58,237,.25)}
+.nav-links .nav-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:9px 15px}
+.menu-btn{display:none;background:none;border:1px solid var(--bdr);color:#fff;font-size:20px;padding:5px 10px;border-radius:8px;cursor:pointer}
+
+/* MAIN SCROLLING PAGE & BLUR STATE */
+#mainPage{transition:filter .3s ease,transform .3s ease}
+body.view-open #mainPage{filter:blur(14px) brightness(.42);pointer-events:none;user-select:none}
+body.view-open{overflow:hidden}
+
 .hero{padding:85px 0 65px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(124,58,237,.28),transparent 55%)}
 .badge{display:inline-block;padding:6px 14px;border:1px solid rgba(167,139,250,.4);background:rgba(124,58,237,.15);border-radius:99px;color:#d8b4fe;font-size:12.5px;font-weight:600;margin-bottom:18px}
 .hero h1{font-size:clamp(32px,5.5vw,60px);line-height:1.1;letter-spacing:-1.5px;max-width:860px;margin:auto}
@@ -22,11 +32,14 @@ nav{height:68px;display:flex;align-items:center;justify-content:space-between}
 .tag-box{max-width:750px;margin:0 auto 24px;padding:12px 18px;border-radius:12px;background:rgba(124,58,237,.15);border:1px solid rgba(167,139,250,.35);font-size:13.5px;color:#e2e8f0}
 .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .btn{padding:13px 22px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;border:none;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-p{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
 .btn-s{border:1px solid rgba(255,255,255,.2);background:var(--card);color:#fff}.btn:hover{transform:translateY(-2px)}
+
 section{padding:70px 0}.sec-hd{text-align:center;margin-bottom:38px}
 .sec-hd h2{font-size:clamp(26px,4vw,40px);margin-bottom:8px}.sec-hd p{color:var(--mut);max-width:620px;margin:auto;font-size:15px}
 .pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .pill{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.35);color:#93c5fd}
+
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:24px;transition:.25s;display:flex;flex-direction:column;justify-content:space-between}
@@ -36,9 +49,8 @@ section{padding:70px 0}.sec-hd{text-align:center;margin-bottom:38px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .stat{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--bdr)}
 .stat strong{font-size:24px;display:block;color:var(--pl)}.stat span{color:var(--mut);font-size:12.5px}
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.t-card{text-align:center}.avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}.role{font-size:11.5px;font-weight:700;color:#93c5fd;background:rgba(59,130,246,.15);padding:3px 10px;border-radius:99px}
+
+/* FORMS & FAQ */
 .form-box{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:28px;max-width:760px;margin:auto}
 .warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:15px;margin-bottom:20px;font-size:13.5px;color:#fde68a}
 .warn ul{margin:6px 0 0 18px;color:#e2e8f0}
@@ -50,36 +62,60 @@ input:focus,select:focus,textarea:focus{border-color:var(--pl)}
 .faq-item{background:var(--card);border:1px solid var(--bdr);border-radius:12px}
 .faq-q{width:100%;text-align:left;background:none;border:none;color:#fff;padding:16px 18px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;cursor:pointer}
 .faq-a{padding:0 18px 16px;color:var(--mut);font-size:14px;display:none}.faq-item.open .faq-a{display:block}
-.modal{position:fixed;inset:0;background:rgba(3,6,16,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
-.modal.open{display:flex}.m-box{background:#0e1428;border:1px solid rgba(167,139,250,.4);border-radius:18px;max-width:520px;width:100%;padding:26px;position:relative;max-height:85vh;overflow-y:auto}
+
+/* OVERLAY VIEWS FOR TEAM & CAREERS ONLY */
+.view-overlay{position:fixed;inset:0;top:68px;z-index:90;background:rgba(7,11,24,.65);display:none;overflow-y:auto;padding:30px 0 80px;animation:fadeIn .25s ease}
+.view-overlay.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.view-panel{background:#0b1022;border:1px solid rgba(167,139,250,.4);border-radius:24px;padding:30px;box-shadow:0 25px 60px rgba(0,0,0,.7);position:relative}
+.view-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--bdr);flex-wrap:wrap;gap:10px}
+.back-btn{background:rgba(255,255,255,.08);border:1px solid var(--bdr);color:#fff;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.back-btn:hover{background:var(--pri);border-color:var(--pri)}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.t-card{text-align:center}.avatar{width:68px;height:68px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}.role{font-size:11.5px;font-weight:700;color:#93c5fd;background:rgba(59,130,246,.15);padding:3px 10px;border-radius:99px}
+
+/* NESTED MODALS (SUB-SERVICES, TEAM QUOTE, LEGAL) */
+.modal{position:fixed;inset:0;background:rgba(3,6,16,.88);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal.open{display:flex}.m-box{background:#0e1428;border:1px solid rgba(167,139,250,.45);border-radius:18px;max-width:520px;width:100%;padding:26px;position:relative;max-height:85vh;overflow-y:auto}
 .m-close{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.1);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}
 .sub-item{background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:10px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sub-item h4{font-size:14.5px}.sub-item p{font-size:12px;color:var(--mut)}.sub-btn{background:var(--pri);color:#fff;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}
-.quote-box{margin-top:14px;padding:14px;border-left:3px solid var(--pl);background:rgba(124,58,237,.12);border-radius:8px;font-style:italic;color:#e9d5ff;font-size:14px}
+.quote-box{margin-top:14px;padding:14px;border-left:3px solid var(--pl);background:rgba(124,58,237,.14);border-radius:8px;font-style:italic;color:#e9d5ff;font-size:14px}
+
 .wa-float{position:fixed;bottom:20px;right:20px;background:var(--wa);color:#052e16;padding:12px 18px;border-radius:99px;font-weight:800;font-size:13.5px;box-shadow:0 8px 20px rgba(37,211,102,.35);z-index:150}
 footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-size:13.5px}
 .f-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:18px}
 .legals button{background:none;border:none;color:var(--mut);cursor:pointer;text-decoration:underline;margin-right:14px;font-size:13px}
-@media(max-width:820px){
-.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#0b1024;flex-direction:column;padding:18px;border-bottom:1px solid var(--bdr)}
-.nav-links.show{display:flex}.menu-btn{display:block}.grid3,.grid2,.f-grid{grid-template-columns:1fr}.btns .btn{width:100%}
+
+@media(max-width:850px){
+.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#0b1024;flex-direction:column;padding:16px;border-bottom:1px solid var(--bdr)}
+.nav-links.show{display:flex}.nav-links a,.nav-links button{width:100%;text-align:left;padding:10px 14px}
+.menu-btn{display:block}.grid3,.grid2,.f-grid{grid-template-columns:1fr}.btns .btn{width:100%}.view-panel{padding:20px}
 }
 </style>
 </head>
 <body>
 
+<!-- STICKY TOP NAVBAR -->
 <header><div class="container"><nav>
-<a href="#" class="logo">SS <span>SERVICE AI</span> SOLUTION</a>
+<a href="#" class="logo" onclick="closeView()">SS <span>SERVICE AI</span> SOLUTION</a>
 <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
-<ul class="nav-links" id="nav" onclick="this.classList.remove('show')">
-<li><a href="#services">Services</a></li><li><a href="#process">How It Works</a></li>
-<li><a href="#about">About</a></li><li><a href="#team">Team</a></li>
-<li><a href="#careers">Careers</a></li><li><a href="#faq">FAQ</a></li>
-<li><a href="#contact" class="nav-btn">Start Project</a></li>
+<ul class="nav-links" id="nav">
+<li><a href="#services" onclick="closeView()">Services</a></li>
+<li><a href="#process" onclick="closeView()">How It Works</a></li>
+<li><a href="#about" onclick="closeView()">Ownership</a></li>
+<li><button onclick="openView('v-team')" id="btn-team">Leadership & Team</button></li>
+<li><button onclick="openView('v-careers')" id="btn-careers">Careers</button></li>
+<li><a href="#contact" class="nav-btn" onclick="closeView()">Start Project</a></li>
 </ul>
 </nav></div></header>
 
+<!-- MAIN SCROLLING PAGE (HERO + CORE SERVICES + HOW WE WORK + OWNERSHIP + DIRECT INQUIRY) -->
+<div id="mainPage">
 <main>
+<!-- 1. HERO HEADING -->
 <section class="hero"><div class="container">
 <div class="badge">🚀 AI-Powered Digital Growth, Ads & Influencer Agency</div>
 <h1>We Solve Real Problems & Help Businesses <span class="grad">Grow Digitally</span></h1>
@@ -87,11 +123,12 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 <div class="tag-box">🤝 <strong>Empowering Our Team:</strong> Dedicated members working with SS Service AI Solution earn <strong>Company Shares & Micro-Ownership</strong> through consistent performance.</div>
 <div class="btns">
 <a href="#contact" class="btn btn-p">Start Your Growth →</a>
-<a href="#services" class="btn btn-s">Explore Sub-Services</a>
+<a href="#services" class="btn btn-s">Explore Core Services</a>
 <a href="https://superprofile.bio/sssarviceaisolution" target="_blank" class="btn btn-s">🚀 Digital Products</a>
 </div>
 </div></section>
 
+<!-- 2. CORE SERVICES (WITH CLICKABLE SUB-SERVICES) -->
 <section id="services"><div class="container">
 <div class="sec-hd">
 <h2>Our Core Services</h2>
@@ -112,6 +149,7 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 </div>
 </div></section>
 
+<!-- 3. HOW WE WORK -->
 <section id="process"><div class="container">
 <div class="sec-hd"><h2>How We Work</h2><p>Fast, transparent execution designed for local and growing businesses.</p></div>
 <div class="grid3">
@@ -121,11 +159,16 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 </div>
 </div></section>
 
+<!-- 4. OWNERSHIP & ABOUT -->
 <section id="about"><div class="container"><div class="grid2">
 <div>
 <h2 style="font-size:clamp(26px,4vw,38px);margin-bottom:14px">Practical Growth for Clients, <span class="grad">Ownership for Our Team</span></h2>
 <p style="color:var(--mut);margin-bottom:12px"><strong>SS Service AI Solution</strong> solves real digital and marketing problems for small local shops as well as ambitious brands on reliable Monthly & Yearly subscriptions.</p>
-<p style="color:var(--mut)">Inside our organization, we believe true dedication deserves real equity—team members who build and grow with us earn <strong>Company Shares & Micro-Ownership</strong>.</p>
+<p style="color:var(--mut);margin-bottom:18px">Inside our organization, we believe true dedication deserves real equity—team members who build and grow with us earn <strong>Company Shares & Micro-Ownership</strong>.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onclick="openView('v-team')" class="btn btn-s">👥 Meet Our Leadership</button>
+<button onclick="openView('v-careers')" class="btn btn-s">💼 Join Our Team</button>
+</div>
 </div>
 <div class="stats">
 <div class="stat"><strong>24–72h</strong><span>Guaranteed Work Start</span></div>
@@ -135,45 +178,64 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 </div>
 </div></div></section>
 
-<!-- TEAM SECTION: Tap any card to view Biodata & Guiding Quote -->
-<section id="team"><div class="container">
-<div class="sec-hd"><h2>Leadership & Core Team</h2><p>Tap on any team member card to view their profile biodata and guiding philosophy.</p></div>
-<div class="team-grid">
-<!-- MEMBER START -->
-<div class="card t-card" onclick="openTeam('ceo')">
-<div class="avatar">SC</div>
-<div><span class="role">Founder & CEO</span><h3>Sujoy Chatterjee</h3><p>Visionary leader driving AI business systems & digital growth.</p></div>
-<span class="link-txt">Tap for Profile & Quote →</span>
+<!-- 5. DIRECT WHATSAPP PROJECT INQUIRY (OUTSIDE IN SCROLLING) -->
+<section id="contact"><div class="container">
+<div class="sec-hd"><h2>Start Your Project</h2><p>Fill out your details below to send a direct inquiry on WhatsApp and start within 24–72 hours.</p></div>
+<div class="form-box">
+<form onsubmit="sendClient(event)">
+<div class="f-grid">
+<div class="fg"><label>Your / Business Name *</label><input id="bName" required placeholder="Business or your name"></div>
+<div class="fg"><label>WhatsApp Number *</label><input id="bPhone" required placeholder="e.g. 9876543210"></div>
+<div class="fg"><label>Core Service *</label><select id="bSvc" required><option value="">Select Service</option><option>Social Media Management</option><option>Digital Marketing & Ads</option><option>Influencer & Celebrity Marketing</option><option>AI Solutions & Content</option><option>Branding & Creative Design</option><option>Local Growth & Automation</option><option>Custom Multi-Service</option></select></div>
+<div class="fg"><label>Subscription Plan *</label><select id="bPlan" required><option>Monthly Subscription</option><option>Yearly Subscription (Best Value)</option></select></div>
+<div class="fg full"><label>Business Problem / Goal *</label><textarea id="bMsg" rows="2" required placeholder="Describe what you need..."></textarea></div>
 </div>
-<!-- MEMBER END -->
-
-<!-- MEMBER START -->
-<div class="card t-card" onclick="openTeam('sales')">
-<div class="avatar">SR</div>
-<div><span class="role">Senior Sales Manager</span><h3>Sachin Rakshit</h3><p>Leading client acquisitions, local partnerships & growth plans.</p></div>
-<span class="link-txt">Tap for Profile & Quote →</span>
-</div>
-<!-- MEMBER END -->
-
-<!-- MEMBER START -->
-<div class="card t-card" onclick="openTeam('mkt_mgr')">
-<div class="avatar">SR</div>
-<div><span class="role">Marketing Manager</span><h3>Suman Rana</h3><p>Spearheading brand campaigns, influencer reach & ad strategy.</p></div>
-<span class="link-txt">Tap for Profile & Quote →</span>
-</div>
-<!-- MEMBER END -->
-
-<!-- MEMBER START -->
-<div class="card t-card" onclick="openTeam('tech')">
-<div class="avatar">AI</div>
-<div><span class="role">AI & Creative Operations</span><h3>Core Tech Team</h3><p>Executing automated workflows, video production & ad funnels.</p></div>
-<span class="link-txt">Tap for Profile & Quote →</span>
-</div>
-<!-- MEMBER END -->
+<button type="submit" class="btn btn-p" style="width:100%;margin-top:6px">💬 Send Direct Inquiry on WhatsApp</button>
+</form>
 </div>
 </div></section>
 
-<section id="careers"><div class="container">
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px"><div class="container">
+<div class="sec-hd"><h2>Frequently Asked Questions</h2></div>
+<div class="faq-list">
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>How fast will you start my project?</span><span>+</span></button><div class="faq-a">Active work starts within <strong>24 to 72 hours</strong> after subscription confirmation.</div></div>
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>Do you offer One-Time or Subscription plans?</span><span>+</span></button><div class="faq-a">We provide <strong>Monthly</strong> and <strong>Yearly Subscriptions</strong> for consistent growth. We do not offer one-time isolated gigs.</div></div>
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>Who gets Company Shares & Micro-Ownership?</span><span>+</span></button><div class="faq-a">Company Shares and Micro-Ownership are exclusively reserved for dedicated <strong>team members and contributors</strong> who work with us and deliver consistent results.</div></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="container">
+<div class="f-top">
+<div><strong style="color:#fff">SS SERVICE AI SOLUTION</strong><p style="margin-top:4px">Bankura, West Bengal, India • Local & Global Business Growth Agency</p></div>
+<div class="legals"><button onclick="openLegal('p')">Privacy Policy</button><button onclick="openLegal('t')">Terms & Policy</button><button onclick="openLegal('s')">Security</button></div>
+</div>
+<div>© 2026 SS Service AI Solution. All rights reserved.</div>
+</div></footer>
+</div>
+
+<!-- =========================================================
+     HIDDEN OVERLAY VIEWS (OPENS ONLY WHEN CLICKED, BLURS REST)
+     ========================================================= -->
+
+<!-- OVERLAY 1: LEADERSHIP & TEAM -->
+<div class="view-overlay" id="v-team" onclick="if(event.target===this)closeView()">
+<div class="container"><div class="view-panel">
+<div class="view-top"><span class="pill">👥 Leadership & Core Team</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
+<div class="sec-hd"><h2>Meet Our Leadership & Team</h2><p>Tap on any team member card to view their profile biodata and guiding quote.</p></div>
+<div class="team-grid">
+<div class="card t-card" onclick="openTeam('ceo')"><div class="avatar">SC</div><div><span class="role">Founder & CEO</span><h3>Sujoy Chatterjee</h3><p>Visionary leader driving AI business systems & digital growth.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="card t-card" onclick="openTeam('sales')"><div class="avatar">SR</div><div><span class="role">Senior Sales Manager</span><h3>Sachin Rakshit</h3><p>Leading client acquisitions, local partnerships & growth plans.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="card t-card" onclick="openTeam('mkt_mgr')"><div class="avatar">SR</div><div><span class="role">Marketing Manager</span><h3>Suman Rana</h3><p>Spearheading brand campaigns, influencer reach & ad strategy.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="card t-card" onclick="openTeam('tech')"><div class="avatar">AI</div><div><span class="role">AI & Creative Operations</span><h3>Core Tech Team</h3><p>Executing automated workflows, video production & ad funnels.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+</div>
+</div></div></div>
+
+<!-- OVERLAY 2: CAREERS & JOINING -->
+<div class="view-overlay" id="v-careers" onclick="if(event.target===this)closeView()">
+<div class="container"><div class="view-panel">
+<div class="view-top"><span class="pill">💼 Careers & Team Joining</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
 <div class="sec-hd"><h2>Join Our Team & Earn Ownership</h2><p>Apply below to send your application directly to our WhatsApp.</p></div>
 <div class="form-box">
 <div class="warn">
@@ -195,41 +257,7 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 <button type="submit" class="btn btn-p" style="width:100%;margin-top:6px">📩 Apply Directly on WhatsApp</button>
 </form>
 </div>
-</div></section>
-
-<section id="faq"><div class="container">
-<div class="sec-hd"><h2>Frequently Asked Questions</h2></div>
-<div class="faq-list">
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>How fast will you start my project?</span><span>+</span></button><div class="faq-a">Active work starts within <strong>24 to 72 hours</strong> after subscription confirmation.</div></div>
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>Do you offer One-Time or Subscription plans?</span><span>+</span></button><div class="faq-a">We provide <strong>Monthly</strong> and <strong>Yearly Subscriptions</strong> for consistent growth. We do not offer one-time isolated gigs.</div></div>
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>Who gets Company Shares & Micro-Ownership?</span><span>+</span></button><div class="faq-a">Company Shares and Micro-Ownership are exclusively reserved for dedicated <strong>team members and contributors</strong> who work with us and deliver consistent results.</div></div>
-</div>
-</div></section>
-
-<section id="contact"><div class="container">
-<div class="sec-hd"><h2>Start Your Project</h2><p>Fill out your details to begin within 24–72 hours.</p></div>
-<div class="form-box">
-<form onsubmit="sendClient(event)">
-<div class="f-grid">
-<div class="fg"><label>Your / Business Name *</label><input id="bName" required placeholder="Business or your name"></div>
-<div class="fg"><label>WhatsApp Number *</label><input id="bPhone" required placeholder="e.g. 9876543210"></div>
-<div class="fg"><label>Core Service *</label><select id="bSvc" required><option value="">Select Service</option><option>Social Media Management</option><option>Digital Marketing & Ads</option><option>Influencer & Celebrity Marketing</option><option>AI Solutions & Content</option><option>Branding & Creative Design</option><option>Local Growth & Automation</option><option>Custom Multi-Service</option></select></div>
-<div class="fg"><label>Subscription Plan *</label><select id="bPlan" required><option>Monthly Subscription</option><option>Yearly Subscription (Best Value)</option></select></div>
-<div class="fg full"><label>Business Problem / Goal *</label><textarea id="bMsg" rows="2" required placeholder="Describe what you need..."></textarea></div>
-</div>
-<button type="submit" class="btn btn-p" style="width:100%;margin-top:6px">💬 Send Inquiry on WhatsApp</button>
-</form>
-</div>
-</div></section>
-</main>
-
-<footer><div class="container">
-<div class="f-top">
-<div><strong style="color:#fff">SS SERVICE AI SOLUTION</strong><p style="margin-top:4px">Bankura, West Bengal, India • Local & Global Business Growth Agency</p></div>
-<div class="legals"><button onclick="openLegal('p')">Privacy Policy</button><button onclick="openLegal('t')">Terms & Policy</button><button onclick="openLegal('s')">Security</button></div>
-</div>
-<div>© 2026 SS Service AI Solution. All rights reserved.</div>
-</div></footer>
+</div></div></div>
 
 <a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solution,%20I%20want%20to%20discuss%20a%20Monthly/Yearly%20plan." target="_blank" class="wa-float">💬 WhatsApp</a>
 
@@ -259,6 +287,29 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 <script>
 const WA="919242459144";
 
+// OVERLAY VIEW CONTROLLER FOR TEAM & CAREERS
+function openView(id){
+document.getElementById("nav").classList.remove("show");
+document.querySelectorAll(".view-overlay").forEach(v=>v.classList.remove("active"));
+document.querySelectorAll(".nav-links button").forEach(b=>b.classList.remove("active"));
+
+const target=document.getElementById(id);
+if(target){
+document.body.classList.add("view-open");
+target.classList.add("active");
+target.scrollTop=0;
+const navBtn=document.getElementById("btn-"+id.replace("v-",""));
+if(navBtn)navBtn.classList.add("active");
+}
+}
+function closeView(){
+document.getElementById("nav").classList.remove("show");
+document.body.classList.remove("view-open");
+document.querySelectorAll(".view-overlay").forEach(v=>v.classList.remove("active"));
+document.querySelectorAll(".nav-links button").forEach(b=>b.classList.remove("active"));
+}
+
+// SUB-SERVICES DATA
 const SVCS={
 smm:{t:"📱 Social Media Management",i:[["FB & Insta Page Handling","Daily posts, captions & profile growth"],["Reels & YouTube Shorts","High-retention short video editing"],["Content Calendar","Monthly strategy & audience engagement"],["Faceless Page Scaling","AI-powered niche page growth"]]},
 mkt:{t:"🎯 Digital Marketing & Ads",i:[["Meta Ads (FB & Insta)","Lead generation & local store footfall ads"],["Google Search & Local Ads","Capture high-intent active buyers"],["WhatsApp Ad Funnels","Direct-to-WhatsApp inquiry campaigns"],["Retargeting Campaigns","Convert past visitors into clients"]]},
@@ -268,6 +319,7 @@ brd:{t:"🎨 Branding & Creative Design",i:[["Poster & Banner Pack","Scroll-stop
 loc:{t:"📍 Local Growth & Automation",i:[["Google Maps Ranking","Rank higher for nearby customer searches"],["Hyper-Local Ads","Target customers within 5–15 km radius"],["WhatsApp Auto-Reply & QR Store","24/7 auto-greeting & digital product catalog"],["Custom Business Automation","Automate leads, sheets & daily tasks"]]}
 };
 
+// TEAM BIODATA & QUOTES
 const TEAM={
 ceo:{
 name:"Sujoy Chatterjee",
