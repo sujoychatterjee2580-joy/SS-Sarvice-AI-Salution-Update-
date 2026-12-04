@@ -1,96 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SS Service AI Solution | Digital Growth & Influencer Agency</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SS Service AI Solution | Digital Growth, Marketing & AI Agency</title>
+<meta name="description" content="SS Service AI Solution helps local and global businesses grow smarter with digital marketing, websites, AI automation, branding, and influencer campaigns.">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <style>
-:root{--bg:#070b18;--card:rgba(255,255,255,.05);--bdr:rgba(255,255,255,.12);--pri:#7c3aed;--pl:#a78bfa;--mut:#a3adc2;--wa:#25d366}
+:root{--bg:#070b18;--surface:#0c1124;--card:rgba(255,255,255,.045);--bdr:rgba(167,139,250,.18);--pri:#7c3aed;--pl:#a78bfa;--cyan:#38bdf8;--mut:#a3adc2;--wa:#25d366}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:#fff;line-height:1.55;overflow-x:hidden}
-a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:#fff;line-height:1.6;overflow-x:hidden;position:relative}
+a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto;position:relative;z-index:2}
+
+/* CYBERPUNK ANIMATED BACKGROUND & FLOATING STICKERS */
+.cyber-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cyber-grid{position:absolute;inset:-50%;background-image:linear-gradient(rgba(124,58,237,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.1) 1px,transparent 1px);background-size:48px 48px;transform:perspective(500px) rotateX(45deg);animation:gridMove 18s linear infinite;opacity:.55}
+@keyframes gridMove{0%{transform:perspective(500px) rotateX(45deg) translateY(0)}100%{transform:perspective(500px) rotateX(45deg) translateY(48px)}}
+.cyber-glow{position:absolute;width:460px;height:460px;border-radius:50%;filter:blur(110px);opacity:.28;animation:pulseGlow 9s ease-in-out infinite alternate}
+.g1{top:-100px;left:-80px;background:#7c3aed}.g2{bottom:-120px;right:-80px;background:#2563eb;animation-delay:3s}
+@keyframes pulseGlow{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.18) translate(30px,-20px)}}
+.sticker{position:absolute;font-size:22px;opacity:.22;filter:drop-shadow(0 0 10px rgba(167,139,250,.7));animation:floatSticker 12s ease-in-out infinite}
+.st1{top:14%;left:7%;animation-duration:11s}.st2{top:24%;right:8%;animation-duration:14s;animation-delay:1s}
+.st3{top:52%;left:4%;animation-duration:13s;animation-delay:2s}.st4{top:65%;right:6%;animation-duration:15s;animation-delay:3s}
+.st5{top:84%;left:12%;animation-duration:12s;animation-delay:1.5s}.st6{top:38%;right:14%;animation-duration:16s;animation-delay:4s}
+@keyframes floatSticker{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-22px) rotate(10deg)}}
 
 /* NAVBAR */
-header{position:sticky;top:0;z-index:100;background:rgba(7,11,24,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--bdr)}
-nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:19px;font-weight:800;cursor:pointer}.logo span{color:var(--pl)}
-.nav-links{display:flex;gap:18px;list-style:none;font-size:13.5px;align-items:center}
-.nav-links a,.nav-links button{background:none;border:none;color:#d5d9e8;font-size:13.5px;font-weight:600;cursor:pointer;padding:6px 10px;border-radius:8px;transition:.2s}
+header{position:sticky;top:0;z-index:100;background:rgba(7,11,24,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:18.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer}.logo span{color:var(--pl)}
+.nav-links{display:flex;gap:14px;list-style:none;align-items:center}
+.nav-links a,.nav-links button{background:none;border:none;color:#d5d9e8;font-size:13.5px;font-weight:600;cursor:pointer;padding:7px 10px;border-radius:8px;transition:.2s}
 .nav-links a:hover,.nav-links button:hover,.nav-links button.active{color:#fff;background:rgba(124,58,237,.25)}
-.nav-links .nav-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:9px 15px}
+.nav-links .nav-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:9px 16px;box-shadow:0 0 16px rgba(124,58,237,.4)}
 .menu-btn{display:none;background:none;border:1px solid var(--bdr);color:#fff;font-size:20px;padding:5px 10px;border-radius:8px;cursor:pointer}
 
-/* MAIN SCROLLING PAGE & BLUR STATE */
-#mainPage{transition:filter .3s ease,transform .3s ease}
-body.view-open #mainPage{filter:blur(14px) brightness(.42);pointer-events:none;user-select:none}
+/* MAIN PAGE & BLUR STATE */
+#mainPage{position:relative;z-index:2;transition:filter .3s ease}
+body.view-open #mainPage{filter:blur(14px) brightness(.4);pointer-events:none;user-select:none}
 body.view-open{overflow:hidden}
 
-.hero{padding:85px 0 65px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(124,58,237,.28),transparent 55%)}
-.badge{display:inline-block;padding:6px 14px;border:1px solid rgba(167,139,250,.4);background:rgba(124,58,237,.15);border-radius:99px;color:#d8b4fe;font-size:12.5px;font-weight:600;margin-bottom:18px}
-.hero h1{font-size:clamp(32px,5.5vw,60px);line-height:1.1;letter-spacing:-1.5px;max-width:860px;margin:auto}
+/* HERO */
+.hero{padding:92px 0 70px;text-align:center}
+.badge{display:inline-block;padding:6px 15px;border:1px solid rgba(167,139,250,.45);background:rgba(124,58,237,.16);border-radius:99px;color:#d8b4fe;font-size:12.5px;font-weight:600;margin-bottom:18px;box-shadow:0 0 18px rgba(124,58,237,.25)}
+.hero h1{font-size:clamp(32px,5.2vw,60px);line-height:1.1;letter-spacing:-1.4px;max-width:860px;margin:auto}
 .grad{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;color:transparent}
-.hero p{max-width:680px;margin:20px auto;color:var(--mut);font-size:16px}
-.tag-box{max-width:750px;margin:0 auto 24px;padding:12px 18px;border-radius:12px;background:rgba(124,58,237,.15);border:1px solid rgba(167,139,250,.35);font-size:13.5px;color:#e2e8f0}
+.hero p{max-width:690px;margin:20px auto 24px;color:var(--mut);font-size:16.5px}
+.tag-box{max-width:750px;margin:0 auto 28px;padding:12px 18px;border-radius:12px;background:rgba(124,58,237,.15);border:1px solid rgba(167,139,250,.38);font-size:13.5px;color:#e2e8f0}
 .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{padding:13px 22px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;border:none;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn-p{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
-.btn-s{border:1px solid rgba(255,255,255,.2);background:var(--card);color:#fff}.btn:hover{transform:translateY(-2px)}
+.btn{padding:13px 23px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;border:none;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-p{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;box-shadow:0 6px 20px rgba(124,58,237,.35)}
+.btn-s{border:1px solid rgba(167,139,250,.35);background:rgba(255,255,255,.04);color:#fff;backdrop-filter:blur(6px)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(124,58,237,.45)}
 
-section{padding:70px 0}.sec-hd{text-align:center;margin-bottom:38px}
-.sec-hd h2{font-size:clamp(26px,4vw,40px);margin-bottom:8px}.sec-hd p{color:var(--mut);max-width:620px;margin:auto;font-size:15px}
-.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-.pill{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.35);color:#93c5fd}
-
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* SECTIONS & CARDS */
+section{padding:72px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-hd{text-align:center;margin-bottom:40px}
+.sec-hd h2{font-size:clamp(26px,4vw,40px);margin-bottom:10px;letter-spacing:-.5px}
+.sec-hd p{color:var(--mut);max-width:640px;margin:auto;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:24px;transition:.25s;display:flex;flex-direction:column;justify-content:space-between}
-.s-card,.t-card{cursor:pointer}.s-card:hover,.t-card:hover{border-color:rgba(167,139,250,.65);transform:translateY(-4px);background:rgba(124,58,237,.1)}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--bdr);border-radius:18px;padding:24px;transition:.25s;display:flex;flex-direction:column;justify-content:space-between}
+.s-card,.t-card{cursor:pointer}
+.s-card:hover,.t-card:hover{border-color:#a78bfa;transform:translateY(-4px);background:rgba(124,58,237,.12);box-shadow:0 10px 30px rgba(124,58,237,.2)}
 .card h3{font-size:18.5px;margin:10px 0 8px}.card p{color:var(--mut);font-size:13.5px;margin-bottom:14px}
 .link-txt{font-size:13px;font-weight:700;color:var(--pl)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--bdr)}
-.stat strong{font-size:24px;display:block;color:var(--pl)}.stat span{color:var(--mut);font-size:12.5px}
+.pill{display:inline-block;padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.38);color:#d8b4fe}
 
 /* FORMS & FAQ */
-.form-box{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:28px;max-width:760px;margin:auto}
-.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:15px;margin-bottom:20px;font-size:13.5px;color:#fde68a}
-.warn ul{margin:6px 0 0 18px;color:#e2e8f0}
+.form-box{background:rgba(12,17,36,.85);backdrop-filter:blur(12px);border:1px solid var(--bdr);border-radius:20px;padding:28px;max-width:780px;margin:auto}
 .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.full{grid-column:1/-1}
 label{font-size:12.5px;font-weight:600;color:#cbd5e1}
-input,select,textarea{background:#0f172a;border:1px solid rgba(255,255,255,.15);border-radius:9px;padding:11px;color:#fff;font-size:14px;font-family:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--pl)}
-.faq-list{max-width:760px;margin:auto;display:flex;flex-direction:column;gap:10px}
+input,select,textarea{background:#070b18;border:1px solid rgba(167,139,250,.25);border-radius:9px;padding:11px;color:#fff;font-size:14px;font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pl);box-shadow:0 0 10px rgba(167,139,250,.25)}
+.consent{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--mut);margin:8px 0 14px}
+.consent input{margin-top:3px;width:16px;height:16px}
+.faq-list{max-width:780px;margin:auto;display:flex;flex-direction:column;gap:10px}
 .faq-item{background:var(--card);border:1px solid var(--bdr);border-radius:12px}
 .faq-q{width:100%;text-align:left;background:none;border:none;color:#fff;padding:16px 18px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;cursor:pointer}
 .faq-a{padding:0 18px 16px;color:var(--mut);font-size:14px;display:none}.faq-item.open .faq-a{display:block}
 
-/* OVERLAY VIEWS FOR TEAM & CAREERS ONLY */
-.view-overlay{position:fixed;inset:0;top:68px;z-index:90;background:rgba(7,11,24,.65);display:none;overflow-y:auto;padding:30px 0 80px;animation:fadeIn .25s ease}
+/* OVERLAY VIEWS (ABOUT, LEADERSHIP TEAM, JOIN NETWORK & REFERRAL) */
+.view-overlay{position:fixed;inset:0;top:70px;z-index:90;background:rgba(7,11,24,.72);display:none;overflow-y:auto;padding:28px 0 80px;animation:fadeIn .25s ease}
 .view-overlay.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.view-panel{background:#0b1022;border:1px solid rgba(167,139,250,.4);border-radius:24px;padding:30px;box-shadow:0 25px 60px rgba(0,0,0,.7);position:relative}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.view-panel{background:var(--surface);border:1px solid rgba(167,139,250,.4);border-radius:22px;padding:30px;box-shadow:0 25px 60px rgba(0,0,0,.8)}
 .view-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--bdr);flex-wrap:wrap;gap:10px}
-.back-btn{background:rgba(255,255,255,.08);border:1px solid var(--bdr);color:#fff;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.back-btn{background:rgba(255,255,255,.08);border:1px solid var(--bdr);color:#fff;padding:8px 16px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
 .back-btn:hover{background:var(--pri);border-color:var(--pri)}
 
 .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
-.t-card{text-align:center}.avatar{width:68px;height:68px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}.role{font-size:11.5px;font-weight:700;color:#93c5fd;background:rgba(59,130,246,.15);padding:3px 10px;border-radius:99px}
+.t-card{text-align:center}.avatar{width:66px;height:66px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#7c3aed,#4f46e5);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;box-shadow:0 0 18px rgba(124,58,237,.45)}
 
-/* NESTED MODALS (SUB-SERVICES, TEAM QUOTE, LEGAL) */
+/* MODALS */
 .modal{position:fixed;inset:0;background:rgba(3,6,16,.88);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
-.modal.open{display:flex}.m-box{background:#0e1428;border:1px solid rgba(167,139,250,.45);border-radius:18px;max-width:520px;width:100%;padding:26px;position:relative;max-height:85vh;overflow-y:auto}
+.modal.open{display:flex}.m-box{background:#0e1428;border:1px solid rgba(167,139,250,.45);border-radius:18px;max-width:540px;width:100%;padding:26px;position:relative;max-height:85vh;overflow-y:auto}
 .m-close{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.1);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}
 .sub-item{background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:10px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sub-item h4{font-size:14.5px}.sub-item p{font-size:12px;color:var(--mut)}.sub-btn{background:var(--pri);color:#fff;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}
-.quote-box{margin-top:14px;padding:14px;border-left:3px solid var(--pl);background:rgba(124,58,237,.14);border-radius:8px;font-style:italic;color:#e9d5ff;font-size:14px}
+.quote-box{margin-top:14px;padding:14px;border-left:3px solid var(--pl);background:rgba(124,58,237,.16);border-radius:8px;font-style:italic;color:#e9d5ff;font-size:14px}
 
 .wa-float{position:fixed;bottom:20px;right:20px;background:var(--wa);color:#052e16;padding:12px 18px;border-radius:99px;font-weight:800;font-size:13.5px;box-shadow:0 8px 20px rgba(37,211,102,.35);z-index:150}
-footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-size:13.5px}
-.f-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:18px}
+footer{padding:36px 0 28px;color:var(--mut);font-size:13.5px}
+.f-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:16px}
 .legals button{background:none;border:none;color:var(--mut);cursor:pointer;text-decoration:underline;margin-right:14px;font-size:13px}
 
-@media(max-width:850px){
-.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#0b1024;flex-direction:column;padding:16px;border-bottom:1px solid var(--bdr)}
+@media(max-width:880px){
+.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#0a0f22;flex-direction:column;padding:16px;border-bottom:1px solid var(--bdr)}
 .nav-links.show{display:flex}.nav-links a,.nav-links button{width:100%;text-align:left;padding:10px 14px}
 .menu-btn{display:block}.grid3,.grid2,.f-grid{grid-template-columns:1fr}.btns .btn{width:100%}.view-panel{padding:20px}
 }
@@ -98,180 +114,273 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 </head>
 <body>
 
-<!-- STICKY TOP NAVBAR -->
+<!-- CYBERPUNK MOTION BACKGROUND & FLOATING TECH STICKERS -->
+<div class="cyber-bg" aria-hidden="true">
+<div class="cyber-grid"></div>
+<div class="cyber-glow g1"></div>
+<div class="cyber-glow g2"></div>
+<div class="sticker st1">⚡</div>
+<div class="sticker st2">🤖</div>
+<div class="sticker st3">🎯</div>
+<div class="sticker st4">🌐</div>
+<div class="sticker st5">📈</div>
+<div class="sticker st6">✨</div>
+</div>
+
+<!-- STICKY NAVBAR -->
 <header><div class="container"><nav>
 <a href="#" class="logo" onclick="closeView()">SS <span>SERVICE AI</span> SOLUTION</a>
 <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
 <ul class="nav-links" id="nav">
+<li><a href="#" onclick="closeView()">Home</a></li>
+<li><button onclick="openView('v-about')" id="btn-about">About Us</button></li>
 <li><a href="#services" onclick="closeView()">Services</a></li>
-<li><a href="#process" onclick="closeView()">How It Works</a></li>
-<li><a href="#about" onclick="closeView()">Ownership</a></li>
 <li><button onclick="openView('v-team')" id="btn-team">Leadership & Team</button></li>
-<li><button onclick="openView('v-careers')" id="btn-careers">Careers</button></li>
-<li><a href="#contact" class="nav-btn" onclick="closeView()">Start Project</a></li>
+<li><button onclick="openView('v-network')" id="btn-network">Join & Referral</button></li>
+<li><a href="#contact" class="nav-btn" onclick="closeView()">Free Consultation</a></li>
 </ul>
 </nav></div></header>
 
-<!-- MAIN SCROLLING PAGE (HERO + CORE SERVICES + HOW WE WORK + OWNERSHIP + DIRECT INQUIRY) -->
+<!-- MAIN SCROLLING PAGE -->
 <div id="mainPage">
 <main>
-<!-- 1. HERO HEADING -->
+
+<!-- 1. HERO SECTION -->
 <section class="hero"><div class="container">
-<div class="badge">🚀 AI-Powered Digital Growth, Ads & Influencer Agency</div>
-<h1>We Solve Real Problems & Help Businesses <span class="grad">Grow Digitally</span></h1>
-<p>From small local shops to growing brands — get complete Digital Marketing, Influencer & Celebrity Campaigns, Social Media, and AI Automation on flexible Monthly & Yearly plans.</p>
-<div class="tag-box">🤝 <strong>Empowering Our Team:</strong> Dedicated members working with SS Service AI Solution earn <strong>Company Shares & Micro-Ownership</strong> through consistent performance.</div>
+<div class="badge">🚀 We Help Businesses Grow Smarter • Digital & AI Solutions</div>
+<h1>Grow Your Business with <span class="grad">Smarter Digital Solutions</span></h1>
+<p>From business websites and digital marketing to custom software tools and AI automation, SS Service AI Solution helps businesses simplify operations, strengthen their digital presence, and grow smarter.</p>
+<div class="tag-box">💡 <strong>One Unified Ecosystem:</strong> Understand your business needs first, get practical technology recommendations, and launch tailored solutions with transparent execution.</div>
 <div class="btns">
-<a href="#contact" class="btn btn-p">Start Your Growth →</a>
+<a href="#contact" class="btn btn-p">Get a Free Consultation →</a>
 <a href="#services" class="btn btn-s">Explore Core Services</a>
-<a href="https://superprofile.bio/sssarviceaisolution" target="_blank" class="btn btn-s">🚀 Digital Products</a>
 </div>
 </div></section>
 
-<!-- 2. CORE SERVICES (WITH CLICKABLE SUB-SERVICES) -->
+<!-- 2. WHY CHOOSE US (CORE VALUE) -->
+<section><div class="container">
+<div class="sec-hd">
+<h2>Technology and Digital Solutions for Modern Businesses</h2>
+<p>We focus on solving real operational and marketing problems for local shops, startups, and growing brands.</p>
+</div>
+<div class="grid3">
+<div class="card"><div><span class="pill">Practical Approach</span><h3>Business-Focused Solutions</h3><p>We evaluate what your business actually needs before recommending any website, marketing campaign, or custom tool.</p></div></div>
+<div class="card"><div><span class="pill">Unified Services</span><h3>All Digital Growth Under One Roof</h3><p>Combine web development, social media, AI workflows, creative design, and influencer campaigns seamlessly.</p></div></div>
+<div class="card"><div><span class="pill">Clear Process</span><h3>Transparent Communication</h3><p>Honest project scope, clear timelines, and customized solutions built for long-term business growth.</p></div></div>
+</div>
+</div></section>
+
+<!-- 3. MAIN SERVICES DIRECTORY (5 CORE CATEGORIES + SUB-SERVICES) -->
 <section id="services"><div class="container">
 <div class="sec-hd">
-<h2>Our Core Services</h2>
-<p>Tap any service card below to explore specific sub-services and book directly on WhatsApp.</p>
-<div class="pills">
-<span class="pill">📅 Monthly Subscription</span>
-<span class="pill">🏆 Yearly Subscription</span>
-<span class="pill">🏪 Local & Custom Solutions</span>
-</div>
+<h2>Our Core Service Categories</h2>
+<p>Tap any category below to understand what is included and discuss your custom requirement on WhatsApp.</p>
 </div>
 <div class="grid3">
-<div class="card s-card" onclick="openSvc('smm')"><div><div style="font-size:32px">📱</div><h3>Social Media Management</h3><p>Page handling, reels production, content calendar & organic audience growth for Facebook & Instagram.</p></div><span class="link-txt">View Sub-Services →</span></div>
-<div class="card s-card" onclick="openSvc('mkt')"><div><div style="font-size:32px">🎯</div><h3>Digital Marketing & Ads</h3><p>High-ROI Meta Ads, Google Ads & lead funnels tailored to bring real paying customers.</p></div><span class="link-txt">View Sub-Services →</span></div>
-<div class="card s-card" onclick="openSvc('inf')"><div><div style="font-size:32px">🌟</div><h3>Influencer & Celebrity Marketing</h3><p>Brand promotions, viral creator collaborations, and celebrity shoutouts to skyrocket trust & reach.</p></div><span class="link-txt">View Sub-Services →</span></div>
-<div class="card s-card" onclick="openSvc('ai')"><div><div style="font-size:32px">🤖</div><h3>AI Solutions & Content</h3><p>AI spokesperson videos, Bengali/Hindi voice-overs, faceless video systems & prompt workflows.</p></div><span class="link-txt">View Sub-Services →</span></div>
-<div class="card s-card" onclick="openSvc('brd')"><div><div style="font-size:32px">🎨</div><h3>Branding & Creative Design</h3><p>Scroll-stopping posters, video editing, brand identity & high-converting landing pages.</p></div><span class="link-txt">View Sub-Services →</span></div>
-<div class="card s-card" onclick="openSvc('loc')"><div><div style="font-size:32px">📍</div><h3>Local Growth & Automation</h3><p>Google Maps ranking, hyper-local ads, WhatsApp auto-replies & custom business automation.</p></div><span class="link-txt">View Sub-Services →</span></div>
+<div class="card s-card" onclick="openSvc('soft')"><div><div style="font-size:30px">💻</div><h3>A. Software & Technology</h3><p>Business websites, custom web applications, attendance & management tools, and workflow automation.</p></div><span class="link-txt">Explore 5 Solutions →</span></div>
+<div class="card s-card" onclick="openSvc('mkt')"><div><div style="font-size:30px">📈</div><h3>B. Digital Marketing</h3><p>Digital strategy, Facebook & Instagram marketing, social media management, and lead generation.</p></div><span class="link-txt">Explore 6 Solutions →</span></div>
+<div class="card s-card" onclick="openSvc('ai')"><div><div style="font-size:30px">🤖</div><h3>C. AI Solutions</h3><p>AI automation, custom AI agents, smart business workflows, and AI-assisted content creation.</p></div><span class="link-txt">Explore 5 Solutions →</span></div>
+<div class="card s-card" onclick="openSvc('crt')"><div><div style="font-size:30px">🎨</div><h3>D. Creative Services</h3><p>Logo design, brand identity, graphic design, social media creatives, and reels/promotional video editing.</p></div><span class="link-txt">Explore 6 Solutions →</span></div>
+<div class="card s-card" onclick="openSvc('inf')"><div><div style="font-size:30px">🌟</div><h3>E. Influencer Marketing</h3><p>Influencer discovery, campaign planning, creator collaborations, UGC content, and brand promotions.</p></div><span class="link-txt">Explore 5 Solutions →</span></div>
+<div class="card" style="background:linear-gradient(145deg,rgba(124,58,237,.18),rgba(79,70,229,.12))"><div><span class="pill">Custom Business Idea</span><h3>Need a Tailored Digital Setup?</h3><p>Every business is unique. Tell us your goal and we will design a custom digital & technology setup internally for your brand.</p></div><a href="#contact" class="link-txt">Discuss Your Project →</a></div>
 </div>
 </div></section>
 
-<!-- 3. HOW WE WORK -->
+<!-- 4. HOW WE WORK (5-STEP PROCESS) -->
 <section id="process"><div class="container">
-<div class="sec-hd"><h2>How We Work</h2><p>Fast, transparent execution designed for local and growing businesses.</p></div>
+<div class="sec-hd">
+<h2>How We Work</h2>
+<p>A clear, step-by-step approach designed so every business owner understands how we build results.</p>
+</div>
 <div class="grid3">
-<div class="card"><div><span class="role">STEP 01</span><h3>Discovery & Plan Selection</h3><p>Discuss your business problem on WhatsApp and pick a flexible <strong>Monthly</strong> or <strong>Yearly Subscription</strong>.</p></div></div>
-<div class="card"><div><span class="role">STEP 02 • FAST START</span><h3>Work Starts in 24–72 Hours</h3><p>Once confirmed, our team sets up your creatives, ads & AI systems and launches within <strong>24 to 72 hours</strong>.</p></div></div>
-<div class="card"><div><span class="role">STEP 03</span><h3>Continuous Growth</h3><p>Get ongoing optimization, regular updates, and priority support throughout your subscription cycle.</p></div></div>
+<div class="card"><div><span class="pill">STEP 01</span><h3>Understand Your Business</h3><p>We listen to your current challenges, workflows, and growth goals before suggesting any solution.</p></div></div>
+<div class="card"><div><span class="pill">STEP 02</span><h3>Identify the Right Solution</h3><p>We map out the exact mix of website, marketing, or AI automation suited for your business.</p></div></div>
+<div class="card"><div><span class="pill">STEP 03</span><h3>Plan & Demonstrate</h3><p>Review clear deliverables, timelines, and solution walkthroughs before moving forward.</p></div></div>
+<div class="card"><div><span class="pill">STEP 04</span><h3>Implement the Service</h3><p>Our team executes the setup, creatives, campaigns, or custom software deployment smoothly.</p></div></div>
+<div class="card"><div><span class="pill">STEP 05</span><h3>Support & Improve</h3><p>Continuous monitoring, transparent reporting, and ongoing improvements as your business grows.</p></div></div>
+<div class="card" style="justify-content:center;align-items:flex-start">
+<h3 style="margin-top:0">Meet Our People & Network</h3>
+<p>Explore our leadership team or apply to collaborate as a skilled partner or referral associate.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button onclick="openView('v-team')" class="btn btn-s" style="padding:9px 14px;font-size:13px">👥 Leadership & Team</button>
+<button onclick="openView('v-network')" class="btn btn-s" style="padding:9px 14px;font-size:13px">🤝 Join & Referral</button>
+</div>
+</div>
 </div>
 </div></section>
 
-<!-- 4. OWNERSHIP & ABOUT -->
-<section id="about"><div class="container"><div class="grid2">
-<div>
-<h2 style="font-size:clamp(26px,4vw,38px);margin-bottom:14px">Practical Growth for Clients, <span class="grad">Ownership for Our Team</span></h2>
-<p style="color:var(--mut);margin-bottom:12px"><strong>SS Service AI Solution</strong> solves real digital and marketing problems for small local shops as well as ambitious brands on reliable Monthly & Yearly subscriptions.</p>
-<p style="color:var(--mut);margin-bottom:18px">Inside our organization, we believe true dedication deserves real equity—team members who build and grow with us earn <strong>Company Shares & Micro-Ownership</strong>.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button onclick="openView('v-team')" class="btn btn-s">👥 Meet Our Leadership</button>
-<button onclick="openView('v-careers')" class="btn btn-s">💼 Join Our Team</button>
-</div>
-</div>
-<div class="stats">
-<div class="stat"><strong>24–72h</strong><span>Guaranteed Work Start</span></div>
-<div class="stat"><strong>Monthly / Yearly</strong><span>Subscription Plans Only</span></div>
-<div class="stat"><strong>Local + Global</strong><span>Custom Problem Solving</span></div>
-<div class="stat"><strong>Team Equity</strong><span>Share & Micro-Ownership</span></div>
-</div>
-</div></div></section>
-
-<!-- 5. DIRECT WHATSAPP PROJECT INQUIRY (OUTSIDE IN SCROLLING) -->
+<!-- 5. DIRECT WHATSAPP CONSULTATION & INQUIRY (OUTSIDE IN SCROLLING) -->
 <section id="contact"><div class="container">
-<div class="sec-hd"><h2>Start Your Project</h2><p>Fill out your details below to send a direct inquiry on WhatsApp and start within 24–72 hours.</p></div>
+<div class="sec-hd">
+<h2>Let's Build Something Better for Your Business</h2>
+<p>Share your requirement below for a Free Consultation or custom solution discussion directly on WhatsApp.</p>
+</div>
 <div class="form-box">
 <form onsubmit="sendClient(event)">
 <div class="f-grid">
-<div class="fg"><label>Your / Business Name *</label><input id="bName" required placeholder="Business or your name"></div>
-<div class="fg"><label>WhatsApp Number *</label><input id="bPhone" required placeholder="e.g. 9876543210"></div>
-<div class="fg"><label>Core Service *</label><select id="bSvc" required><option value="">Select Service</option><option>Social Media Management</option><option>Digital Marketing & Ads</option><option>Influencer & Celebrity Marketing</option><option>AI Solutions & Content</option><option>Branding & Creative Design</option><option>Local Growth & Automation</option><option>Custom Multi-Service</option></select></div>
-<div class="fg"><label>Subscription Plan *</label><select id="bPlan" required><option>Monthly Subscription</option><option>Yearly Subscription (Best Value)</option></select></div>
-<div class="fg full"><label>Business Problem / Goal *</label><textarea id="bMsg" rows="2" required placeholder="Describe what you need..."></textarea></div>
+<div class="fg"><label>Your Name *</label><input id="bName" required placeholder="Enter your full name"></div>
+<div class="fg"><label>Phone / WhatsApp Number *</label><input id="bPhone" required placeholder="e.g. 9876543210"></div>
+<div class="fg"><label>Email Address (Optional)</label><input type="email" id="bEmail" placeholder="you@business.com"></div>
+<div class="fg"><label>Business Name *</label><input id="bBiz" required placeholder="Your company or shop name"></div>
+<div class="fg full"><label>Interested Area / Service *</label>
+<select id="bSvc" required>
+<option value="">-- Select an Option --</option>
+<option>Free Business Consultation</option>
+<option>Software, Website & Custom Business Tools</option>
+<option>Digital Marketing & Lead Generation</option>
+<option>AI Automation & Smart Workflows</option>
+<option>Creative Services, Branding & Video Editing</option>
+<option>Influencer & Brand Promotion Campaign</option>
+</select>
 </div>
-<button type="submit" class="btn btn-p" style="width:100%;margin-top:6px">💬 Send Direct Inquiry on WhatsApp</button>
+<div class="fg full"><label>Business Problem or Goal *</label><textarea id="bMsg" rows="3" required placeholder="Tell us about your business and what you would like to achieve..."></textarea></div>
+</div>
+<div class="consent"><input type="checkbox" id="bConsent" required><label for="bConsent">I agree to be contacted by SS Service AI Solution regarding my inquiry in accordance with the Privacy Policy.</label></div>
+<button type="submit" class="btn btn-p" style="width:100%">💬 Talk to Our Team on WhatsApp</button>
 </form>
 </div>
 </div></section>
 
 <!-- FAQ -->
-<section id="faq" style="padding-top:20px"><div class="container">
+<section id="faq" style="border-bottom:none"><div class="container">
 <div class="sec-hd"><h2>Frequently Asked Questions</h2></div>
 <div class="faq-list">
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>How fast will you start my project?</span><span>+</span></button><div class="faq-a">Active work starts within <strong>24 to 72 hours</strong> after subscription confirmation.</div></div>
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>Do you offer One-Time or Subscription plans?</span><span>+</span></button><div class="faq-a">We provide <strong>Monthly</strong> and <strong>Yearly Subscriptions</strong> for consistent growth. We do not offer one-time isolated gigs.</div></div>
-<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>Who gets Company Shares & Micro-Ownership?</span><span>+</span></button><div class="faq-a">Company Shares and Micro-Ownership are exclusively reserved for dedicated <strong>team members and contributors</strong> who work with us and deliver consistent results.</div></div>
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>What types of businesses do you work with?</span><span>+</span></button><div class="faq-a">We work with local businesses in West Bengal, startups and SMEs across India, and international clients looking for websites, custom business software, digital marketing, and AI automation.</div></div>
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>How do I know which digital solution is right for my business?</span><span>+</span></button><div class="faq-a">Start with a Free Consultation using the form above. We analyze your current business workflow and recommend only practical tools and marketing strategies that fit your goals.</div></div>
+<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>How can I join as a team collaborator or referral partner?</span><span>+</span></button><div class="faq-a">Click on <strong>Join & Referral</strong> in the top menu to view our 10 network roles, read the referral program rules, and submit your application. All terms are confirmed transparently after review.</div></div>
 </div>
 </div></section>
+
 </main>
 
+<!-- FOOTER -->
 <footer><div class="container">
 <div class="f-top">
-<div><strong style="color:#fff">SS SERVICE AI SOLUTION</strong><p style="margin-top:4px">Bankura, West Bengal, India • Local & Global Business Growth Agency</p></div>
-<div class="legals"><button onclick="openLegal('p')">Privacy Policy</button><button onclick="openLegal('t')">Terms & Policy</button><button onclick="openLegal('s')">Security</button></div>
+<div>
+<strong style="color:#fff;font-size:15px">SS SERVICE AI SOLUTION</strong>
+<p style="margin-top:4px">Smart Digital Solutions. Powerful Technology. Better Business Growth.</p>
+<p style="margin-top:2px;font-size:12.5px">Official Website: sssarviceaisalution.com • Serving West Bengal, All India & Global Clients</p>
+</div>
+<div class="legals">
+<button onclick="openLegal('p')">Privacy Policy</button>
+<button onclick="openLegal('t')">Terms of Service</button>
+<button onclick="openLegal('s')">Data Security</button>
+</div>
 </div>
 <div>© 2026 SS Service AI Solution. All rights reserved.</div>
 </div></footer>
 </div>
 
 <!-- =========================================================
-     HIDDEN OVERLAY VIEWS (OPENS ONLY WHEN CLICKED, BLURS REST)
+     HIDDEN OVERLAY VIEWS (OPENS ON CLICK, BLURS MAIN PAGE)
      ========================================================= -->
 
-<!-- OVERLAY 1: LEADERSHIP & TEAM -->
-<div class="view-overlay" id="v-team" onclick="if(event.target===this)closeView()">
+<!-- OVERLAY 1: ABOUT US -->
+<div class="view-overlay" id="v-about" onclick="if(event.target===this)closeView()">
 <div class="container"><div class="view-panel">
-<div class="view-top"><span class="pill">👥 Leadership & Core Team</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
-<div class="sec-hd"><h2>Meet Our Leadership & Team</h2><p>Tap on any team member card to view their profile biodata and guiding quote.</p></div>
-<div class="team-grid">
-<div class="card t-card" onclick="openTeam('ceo')"><div class="avatar">SC</div><div><span class="role">Founder & CEO</span><h3>Sujoy Chatterjee</h3><p>Visionary leader driving AI business systems & digital growth.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
-<div class="card t-card" onclick="openTeam('sales')"><div class="avatar">SR</div><div><span class="role">Senior Sales Manager</span><h3>Sachin Rakshit</h3><p>Leading client acquisitions, local partnerships & growth plans.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
-<div class="card t-card" onclick="openTeam('mkt_mgr')"><div class="avatar">SR</div><div><span class="role">Marketing Manager</span><h3>Suman Rana</h3><p>Spearheading brand campaigns, influencer reach & ad strategy.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
-<div class="card t-card" onclick="openTeam('tech')"><div class="avatar">AI</div><div><span class="role">AI & Creative Operations</span><h3>Core Tech Team</h3><p>Executing automated workflows, video production & ad funnels.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="view-top"><span class="pill">🏢 About SS Service AI Solution</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
+<div class="sec-hd"><h2>We Help Businesses Grow Smarter</h2><p>SS Service AI Solution is a digital solutions and technology-focused company working across custom software tools, website development, digital marketing, social media management, AI automation, creative production, and influencer marketing.</p></div>
+<div class="grid2" style="margin-bottom:20px">
+<div class="card"><h3>🎯 Our Vision</h3><p>To make modern digital technology, practical business software, and smart marketing solutions accessible to businesses and entrepreneurs everywhere.</p></div>
+<div class="card"><h3>🚀 Our Mission</h3><p>To help businesses improve their digital presence, simplify repetitive manual work, and use technology effectively for sustainable growth.</p></div>
+</div>
+<div class="grid3">
+<div class="card"><h3>Our Working Philosophy</h3><p>Understand the business first, identify the actual bottleneck, recommend a practical solution, and deliver work transparently.</p></div>
+<div class="card"><h3>Our Service Ecosystem</h3><p>An integrated network of software builders, marketers, creative editors, and AI specialists working together under unified standards.</p></div>
+<div class="card"><h3>Custom Solution Approach</h3><p>Instead of one-size-fits-all templates, we tailor software tools, automation workflows, and campaigns internally to match each client's business model.</p></div>
 </div>
 </div></div></div>
 
-<!-- OVERLAY 2: CAREERS & JOINING -->
-<div class="view-overlay" id="v-careers" onclick="if(event.target===this)closeView()">
+<!-- OVERLAY 2: LEADERSHIP & TEAM -->
+<div class="view-overlay" id="v-team" onclick="if(event.target===this)closeView()">
 <div class="container"><div class="view-panel">
-<div class="view-top"><span class="pill">💼 Careers & Team Joining</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
-<div class="sec-hd"><h2>Join Our Team & Earn Ownership</h2><p>Apply below to send your application directly to our WhatsApp.</p></div>
+<div class="view-top"><span class="pill">👥 Leadership & Core Team</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
+<div class="sec-hd"><h2>Meet Our Leadership</h2><p>Tap on any team card to view their profile biodata and guiding quote.</p></div>
+<div class="team-grid">
+<div class="card t-card" onclick="openTeam('ceo')"><div class="avatar">SC</div><div><span class="pill">Founder & CEO</span><h3>Sujoy Chatterjee</h3><p>Leading digital solutions, custom software systems & AI business automation.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="card t-card" onclick="openTeam('sales')"><div class="avatar">SR</div><div><span class="pill">Senior Sales Manager</span><h3>Sachin Rakshit</h3><p>Managing client consultations, business onboarding & tailored solutions.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="card t-card" onclick="openTeam('mkt_mgr')"><div class="avatar">SR</div><div><span class="pill">Marketing Manager</span><h3>Suman Rana</h3><p>Directing brand campaigns, influencer strategy & digital growth.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+<div class="card t-card" onclick="openTeam('tech')"><div class="avatar">AI</div><div><span class="pill">Tech & Creative Ops</span><h3>Core Execution Squad</h3><p>Developers, video editors, designers & automation specialists.</p></div><span class="link-txt">Tap for Profile & Quote →</span></div>
+</div>
+</div></div></div>
+
+<!-- OVERLAY 3: JOIN OUR NETWORK & REFERRAL PROGRAM -->
+<div class="view-overlay" id="v-network" onclick="if(event.target===this)closeView()">
+<div class="container"><div class="view-panel">
+<div class="view-top"><span class="pill">🤝 Join Our Network & Referral Program</span><button class="back-btn" onclick="closeView()">← Back to Main Page</button></div>
+
+<div class="sec-hd"><h2>Join Our Skilled Network</h2><p>We are building a transparent network of skilled people and collaborators across 10 key roles. All work terms, training, and compensation structures are confirmed clearly upon review—with zero pay-to-join fees.</p></div>
+
+<div class="grid3" style="margin-bottom:28px">
+<div class="card"><h4>1. Sales Executive</h4><p>Connect local & online businesses with suitable digital solutions.</p></div>
+<div class="card"><h4>2. Team Leader</h4><p>Coordinate project delivery, guide associates, and ensure client satisfaction.</p></div>
+<div class="card"><h4>3. Content Creator</h4><p>Script and produce engaging educational or promotional content for brands.</p></div>
+<div class="card"><h4>4. Video Editor</h4><p>Edit high-retention reels, YouTube videos, and commercial promotional ads.</p></div>
+<div class="card"><h4>5. Graphic Designer</h4><p>Design brand identities, social media creatives, and marketing banners.</p></div>
+<div class="card"><h4>6. Influencer</h4><p>Collaborate on authentic brand promotions and regional product campaigns.</p></div>
+<div class="card"><h4>7. Referral Partner</h4><p>Introduce genuine business leads and earn verified referral commissions.</p></div>
+<div class="card"><h4>8. Freelancer</h4><p>Project-based collaboration across specialized marketing or creative tasks.</p></div>
+<div class="card"><h4>9. Web Developer</h4><p>Build responsive websites, landing pages, and custom web interfaces.</p></div>
+<div class="card"><h4>10. AI Automation Specialist</h4><p>Design AI workflows, prompt systems, and automated business processes.</p></div>
+</div>
+
+<!-- REFERRAL PARTNER PROGRAM -->
+<div class="card" style="background:rgba(124,58,237,.12);border-color:rgba(167,139,250,.4);margin-bottom:28px">
+<span class="pill" style="width:fit-content">Referral Partner Program</span>
+<h3 style="font-size:21px;margin:8px 0">Grow With Us. Earn Through Genuine Referrals.</h3>
+<p style="color:#e2e8f0;font-size:14px;margin-bottom:0"><strong>How It Works:</strong> 1. Register below → 2. Receive your unique Referral ID → 3. Introduce genuine business leads → 4. Lead verification by our team → 5. Eligible commission calculated once customer payment is received → 6. Payout per published policy (adjusted for any refunds/cancellations). Zero pay-to-join fees.</p>
+</div>
+
+<!-- APPLICATION FORM -->
 <div class="form-box">
-<div class="warn">
-<strong>⚠️ Important Work & Compensation Policy (For Team Applicants):</strong>
-<ul>
-<li><strong>Training Period:</strong> 15-Day to 1-Month practical training period.</li>
-<li><strong>No Guaranteed Income:</strong> 100% commission & performance-based work (<strong>"No Work, No Pay"</strong>).</li>
-<li><strong>Team Ownership Benefit:</strong> Consistent performers working with our team unlock <strong>Company Shares & Micro-Ownership</strong>.</li>
-</ul>
-</div>
-<form onsubmit="sendCareer(event)">
+<h3 style="margin-bottom:14px">Apply to Join Our Network / Referral Program</h3>
+<form onsubmit="sendNetwork(event)">
 <div class="f-grid">
-<div class="fg"><label>Full Name *</label><input id="cName" required placeholder="Your full name"></div>
-<div class="fg"><label>WhatsApp Number *</label><input id="cPhone" required placeholder="e.g. 9876543210"></div>
-<div class="fg"><label>City / District *</label><input id="cLoc" required placeholder="e.g. Bankura, WB"></div>
-<div class="fg"><label>Preferred Role *</label><select id="cRole" required><option value="">Select Role</option><option>Sales Executive</option><option>Marketing & Influencer Coordinator</option><option>Social Media Manager</option><option>Video Editor</option><option>Graphics Designer</option><option>Voice-Over Artist</option><option>AI Associate</option></select></div>
-<div class="fg full"><label>Skills & Sample Link (Optional)</label><textarea id="cExp" rows="2" placeholder="Qualification, skills or portfolio link..."></textarea></div>
+<div class="fg"><label>Full Name *</label><input id="nName" required placeholder="Your full name"></div>
+<div class="fg"><label>Phone / WhatsApp Number *</label><input id="nPhone" required placeholder="e.g. 9876543210"></div>
+<div class="fg"><label>Email Address *</label><input type="email" id="nEmail" required placeholder="you@example.com"></div>
+<div class="fg"><label>City / Location *</label><input id="nLoc" required placeholder="e.g. Bankura, West Bengal"></div>
+<div class="fg"><label>Interested Role *</label>
+<select id="nRole" required>
+<option value="">-- Select Role --</option>
+<option>Sales Executive</option><option>Team Leader</option><option>Content Creator</option>
+<option>Video Editor</option><option>Graphic Designer</option><option>Influencer</option>
+<option>Referral Partner</option><option>Freelancer</option><option>Web Developer</option>
+<option>AI Automation Specialist</option>
+</select>
 </div>
-<button type="submit" class="btn btn-p" style="width:100%;margin-top:6px">📩 Apply Directly on WhatsApp</button>
+<div class="fg"><label>Work Type & Availability *</label>
+<select id="nAvail" required>
+<option value="">-- Select Availability --</option>
+<option>Part-Time (2–4 hrs/day)</option>
+<option>Full-Time (6–8 hrs/day)</option>
+<option>Flexible / Project-Based</option>
+<option>Referral Partner Only</option>
+</select>
+</div>
+<div class="fg"><label>Key Skills & Experience *</label><input id="nSkills" required placeholder="e.g. Meta Ads, Premiere Pro, Web Dev, Sales..."></div>
+<div class="fg"><label>Portfolio / Social Profile URL</label><input id="nPort" placeholder="https://..."></div>
+<div class="fg full"><label>Why do you want to join & expected commitment duration? *</label><textarea id="nWhy" rows="2" required placeholder="Tell us briefly about your background and commitment..."></textarea></div>
+</div>
+<div class="consent"><input type="checkbox" id="nConsent" required><label for="nConsent">I understand that submission does not guarantee automatic employment, fixed salary, or company shares, and all collaboration or commission terms will be confirmed separately. I consent to data processing for contact.</label></div>
+<button type="submit" class="btn btn-p" style="width:100%">📩 Apply to Join via WhatsApp</button>
 </form>
 </div>
 </div></div></div>
 
-<a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solution,%20I%20want%20to%20discuss%20a%20Monthly/Yearly%20plan." target="_blank" class="wa-float">💬 WhatsApp</a>
+<a href="https://wa.me/919242459144?text=Hi%20SS%20Service%20AI%20Solution,%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20digital%20solution." target="_blank" rel="noopener noreferrer" class="wa-float">💬 WhatsApp</a>
 
-<!-- SUB-SERVICES MODAL -->
+<!-- SERVICE CATEGORY MODAL -->
 <div class="modal" id="svcModal" onclick="if(event.target===this)this.classList.remove('open')">
 <div class="m-box"><button class="m-close" onclick="document.getElementById('svcModal').classList.remove('open')">×</button>
-<h3 id="mTitle" style="margin-bottom:4px"></h3><p style="color:var(--mut);font-size:13px;margin-bottom:14px">Monthly & Yearly Plans • Starts in 24–72h</p>
+<h3 id="mTitle" style="margin-bottom:4px"></h3><p id="mSub" style="color:var(--mut);font-size:13px;margin-bottom:14px"></p>
 <div id="mList"></div></div>
 </div>
 
-<!-- TEAM BIODATA & QUOTE MODAL -->
+<!-- TEAM BIODATA MODAL -->
 <div class="modal" id="teamModal" onclick="if(event.target===this)this.classList.remove('open')">
 <div class="m-box"><button class="m-close" onclick="document.getElementById('teamModal').classList.remove('open')">×</button>
-<span class="role" id="tmRole"></span>
+<span class="pill" id="tmRole"></span>
 <h3 id="tmName" style="font-size:22px;margin:8px 0"></h3>
 <p id="tmBio" style="color:var(--mut);font-size:14px;line-height:1.65"></p>
 <div class="quote-box" id="tmQuote"></div>
@@ -281,25 +390,23 @@ footer{border-top:1px solid var(--bdr);padding:35px 0 25px;color:#8791aa;font-si
 <!-- LEGAL MODAL -->
 <div class="modal" id="legModal" onclick="if(event.target===this)this.classList.remove('open')">
 <div class="m-box"><button class="m-close" onclick="document.getElementById('legModal').classList.remove('open')">×</button>
-<h3 id="lTitle" style="margin-bottom:10px"></h3><div id="lBody" style="color:var(--mut);font-size:13.5px"></div></div>
+<h3 id="lTitle" style="margin-bottom:10px"></h3><div id="lBody" style="color:var(--mut);font-size:13.5px;line-height:1.65"></div></div>
 </div>
 
 <script>
 const WA="919242459144";
 
-// OVERLAY VIEW CONTROLLER FOR TEAM & CAREERS
 function openView(id){
 document.getElementById("nav").classList.remove("show");
 document.querySelectorAll(".view-overlay").forEach(v=>v.classList.remove("active"));
 document.querySelectorAll(".nav-links button").forEach(b=>b.classList.remove("active"));
-
-const target=document.getElementById(id);
-if(target){
+const t=document.getElementById(id);
+if(t){
 document.body.classList.add("view-open");
-target.classList.add("active");
-target.scrollTop=0;
-const navBtn=document.getElementById("btn-"+id.replace("v-",""));
-if(navBtn)navBtn.classList.add("active");
+t.classList.add("active");
+t.scrollTop=0;
+const btn=document.getElementById("btn-"+id.replace("v-",""));
+if(btn)btn.classList.add("active");
 }
 }
 function closeView(){
@@ -309,49 +416,80 @@ document.querySelectorAll(".view-overlay").forEach(v=>v.classList.remove("active
 document.querySelectorAll(".nav-links button").forEach(b=>b.classList.remove("active"));
 }
 
-// SUB-SERVICES DATA
 const SVCS={
-smm:{t:"📱 Social Media Management",i:[["FB & Insta Page Handling","Daily posts, captions & profile growth"],["Reels & YouTube Shorts","High-retention short video editing"],["Content Calendar","Monthly strategy & audience engagement"],["Faceless Page Scaling","AI-powered niche page growth"]]},
-mkt:{t:"🎯 Digital Marketing & Ads",i:[["Meta Ads (FB & Insta)","Lead generation & local store footfall ads"],["Google Search & Local Ads","Capture high-intent active buyers"],["WhatsApp Ad Funnels","Direct-to-WhatsApp inquiry campaigns"],["Retargeting Campaigns","Convert past visitors into clients"]]},
-inf:{t:"🌟 Influencer & Celebrity Marketing",i:[["Micro & Macro Influencer Campaigns","Authentic reels & reviews by niche creators"],["Celebrity Shoutouts & Endorsements","High-impact brand trust with popular faces"],["Regional & Local Creator Collab","Targeted Bengali/Hindi creators for local reach"],["Brand Ambassador Management","Long-term creator partnerships for steady sales"]]},
-ai:{t:"🤖 AI Solutions & Content",i:[["AI Spokesperson Ads","Realistic AI avatar promo videos"],["Bengali & Hindi Voice-Over","Studio-grade AI & human voice-overs"],["Custom AI Workflows","Tailored ChatGPT & content automation"],["AI Product Visuals","Clean commercial product creatives"]]},
-brd:{t:"🎨 Branding & Creative Design",i:[["Poster & Banner Pack","Scroll-stopping ads & festival posts"],["Pro Video Editing","Dynamic captions, cuts & sound design"],["Brand Identity & Logo","Modern logo & visual branding"],["Landing Page & Storefront","Mobile-first website & WhatsApp catalog"]]},
-loc:{t:"📍 Local Growth & Automation",i:[["Google Maps Ranking","Rank higher for nearby customer searches"],["Hyper-Local Ads","Target customers within 5–15 km radius"],["WhatsApp Auto-Reply & QR Store","24/7 auto-greeting & digital product catalog"],["Custom Business Automation","Automate leads, sheets & daily tasks"]]}
+soft:{t:"💻 A. Software & Technology",s:"Custom software solutions & websites built internally to match your exact business workflow.",i:[
+["Website Development","Fast, mobile-responsive corporate & local business websites"],
+["Custom Web Applications","Tailored portals, booking flows & internal tools built for your brand"],
+["Business Management Tools","Employee attendance, digital catalogs & operational trackers"],
+["SaaS & Internal Business Systems","Custom software modules configured privately for client operations"],
+["Business Automation Solutions","Connect forms, WhatsApp & daily operations seamlessly"]
+]},
+mkt:{t:"📈 B. Digital Marketing",s:"Targeted campaigns designed to build visibility and generate genuine customer inquiries.",i:[
+["Digital Marketing Strategy","Practical growth roadmap aligned with your budget & market"],
+["Facebook Marketing","Targeted local & national ad campaigns for leads and footfall"],
+["Instagram Marketing","Profile optimization, reels reach & audience engagement"],
+["Social Media Management","Consistent content scheduling, captions & page handling"],
+["Online Brand Promotion","Multi-channel visibility across search and social platforms"],
+["Lead Generation Campaigns","Direct-to-WhatsApp & form-based customer acquisition"]
+]},
+ai:{t:"🤖 C. AI Solutions",s:"Practical AI workflows to save time and reduce repetitive manual work.",i:[
+["AI Automation","Automate repetitive customer replies & content pipelines"],
+["AI Agents","Custom task-specific assistants for support & research"],
+["AI-Powered Business Workflows","Streamlined content, reporting & data organization"],
+["AI Content Creation","AI voice-overs, scripts & visual assets for fast marketing"],
+["Business Process Automation","Eliminate manual bottlenecks across daily operations"]
+]},
+crt:{t:"🎨 D. Creative Services",s:"Clean, modern visual assets that build immediate brand credibility.",i:[
+["Logo Design","Memorable, scalable brand marks for new & existing businesses"],
+["Branding","Cohesive color systems, typography & brand guidelines"],
+["Graphic Design","Banners, brochures, festival creatives & promotional posters"],
+["Social Media Creatives","Scroll-stopping carousels and post templates"],
+["Reels & Video Editing","Dynamic cuts, clean subtitles & engaging short-form videos"],
+["Promotional Video Production","Commercial explainer & product showcase videos"]
+]},
+inf:{t:"🌟 E. Influencer Marketing",s:"Authentic creator partnerships to expand brand trust and regional reach.",i:[
+["Influencer Discovery","Identify relevant niche & regional creators for your audience"],
+["Campaign Planning","Structured messaging, deliverables & timeline management"],
+["Creator Collaboration","Coordinated reels, reviews & product integrations"],
+["UGC Content","Authentic user-generated style videos for ads & social proof"],
+["Brand Promotion Campaigns","Multi-creator launches for local or nationwide visibility"]
+]}
 };
 
-// TEAM BIODATA & QUOTES
 const TEAM={
 ceo:{
 name:"Sujoy Chatterjee",
 role:"Founder & CEO",
-bio:"Founder of SS Service AI Solution, specializing in AI-powered digital growth, automated content ecosystems, and solving real-world marketing bottlenecks for local and global businesses. Dedicated to building a transparent organization where hardworking team members become true co-owners.",
-quote:"“সফলতা কখনো একা আসে না—সঠিক প্রযুক্তি, সততা আর একসাথে এগিয়ে যাওয়ার মানসিকতাই একটি সাধারণ উদ্যোগকে অসাধারণ প্রতিষ্ঠানে পরিণত করে।”"
+bio:"Founder of SS Service AI Solution, leading digital transformation, custom business software architecture, and AI-driven solutions for Indian and international clients.",
+quote:"“সঠিক প্রযুক্তি এবং স্বচ্ছ পরিকল্পনার মাধ্যমে প্রতিটি ব্যবসাকে আরও স্মার্ট ও গতিশীল করে তোলাই আমাদের মূল লক্ষ্য।”"
 },
 sales:{
 name:"Sachin Rakshit",
 role:"Senior Sales Manager",
-bio:"Leads client relationships, local business onboarding, and tailored subscription structuring at SS Service AI Solution. Focused on understanding every client's ground-level challenges and connecting them with high-ROI growth plans.",
-quote:"“ক্লায়েন্টের সমস্যার সঠিক সমাধান দেওয়াই আসল বিক্রি; বিশ্বাস তৈরি হলে ব্যবসা নিজের গতিতেই বড় হয়।”"
+bio:"Leads client consultations, local business onboarding, and tailored solution mapping at SS Service AI Solution—ensuring every client receives practical recommendations suited to their exact needs.",
+quote:"“ক্লায়েন্টের প্রকৃত সমস্যা বুঝে সঠিক সমাধান দেওয়াই দীর্ঘমেয়াদী ব্যবসায়িক সম্পর্কের ভিত্তি।”"
 },
 mkt_mgr:{
 name:"Suman Rana",
 role:"Marketing Manager",
-bio:"Heads multi-channel brand promotion, influencer & celebrity collaborations, and performance ad campaigns. Expert in turning brand stories into high-converting digital reach across regional and national audiences.",
-quote:"“সঠিক মানুষের কাছে সঠিক বার্তা পৌঁছে দেওয়াই মার্কেটিং—সৃজনশীলতা আর ডেটার মেলবন্ধনেই ব্র্যান্ডের আসল পরিচয় গড়ে ওঠে।”"
+bio:"Heads digital marketing strategy, brand promotion, and influencer collaborations—helping businesses build strong market visibility and measurable customer engagement.",
+quote:"“সৃজনশীলতা, সঠিক কৌশল এবং ধারাবাহিক প্রচেষ্টাই একটি সাধারণ ব্র্যান্ডকে মানুষের বিশ্বাসে পরিণত করে।”"
 },
 tech:{
-name:"Core Tech & Creative Team",
-role:"AI & Creative Operations",
-bio:"A dedicated squad of video editors, prompt engineers, voice-over artists, and automation specialists working behind the scenes to deliver every client project within 24 to 72 hours.",
-quote:"“দ্রুত কাজ, নিখুঁত মান এবং নিরবচ্ছিন্ন উদ্ভাবনই আমাদের টিমের মূল শক্তি।”"
+name:"Core Execution Squad",
+role:"Tech, Creative & AI Operations",
+bio:"Our multidisciplinary team of web developers, video editors, graphic designers, and automation specialists delivering reliable execution across every client project.",
+quote:"“নিখুঁত মান, স্বচ্ছ যোগাযোগ এবং সময়মতো ডেলিভারিই আমাদের কাজের পরিচয়।”"
 }
 };
 
 function openSvc(k){
-const d=SVCS[k];document.getElementById("mTitle").innerText=d.t;
+const d=SVCS[k];
+document.getElementById("mTitle").innerText=d.t;
+document.getElementById("mSub").innerText=d.s;
 document.getElementById("mList").innerHTML=d.i.map(x=>{
-const msg=encodeURIComponent(`Hi SS Service AI Solution,\nService: ${d.t}\nSub-Service: ${x[0]}\nPlan: Monthly / Yearly Subscription\nPlease share details to start within 24-72h.`);
-return `<div class="sub-item"><div><h4>${x[0]}</h4><p>${x[1]}</p></div><a href="https://wa.me/${WA}?text=${msg}" target="_blank" class="sub-btn">Book →</a></div>`;
+const msg=encodeURIComponent(`Hi SS Service AI Solution,\nI would like to discuss a project:\n• Category: ${d.t}\n• Solution: ${x[0]}\nPlease share consultation details.`);
+return `<div class="sub-item"><div><h4>${x[0]}</h4><p>${x[1]}</p></div><a href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener noreferrer" class="sub-btn">Discuss Your Project →</a></div>`;
 }).join("");
 document.getElementById("svcModal").classList.add("open");
 }
@@ -367,23 +505,41 @@ document.getElementById("teamModal").classList.add("open");
 
 function openLegal(t){
 const L={
-p:["🔒 Privacy Policy","Your phone number, business info & career details are sent directly via encrypted WhatsApp and never sold or shared. Client ad accounts remain strictly confidential."],
-t:["📜 Terms & Work Policy","Client services run on Monthly or Yearly subscriptions (24–72h kickstart). Team applicants complete 15–30 days training; compensation is 100% commission-based (No Work, No Pay) with company share & micro-ownership eligibility for active team members."],
-s:["🛡️ Security Guarantee","We never ask for personal Facebook or Google passwords. All accounts are managed safely via official Partner/Admin access. Always verify our official WhatsApp (+91 9242459144)."]
+p:["🔒 Privacy Policy","SS Service AI Solution collects contact information solely to respond to your consultation or network inquiries. Submissions are transmitted directly via WhatsApp and are never sold to third parties."],
+t:["📜 Terms of Service","All project scopes, timelines, and pricing are finalized transparently prior to commencement. Network and Referral Partner applications are subject to review; submission does not constitute automatic employment or guaranteed compensation."],
+s:["🛡️ Security & Safe Access","We never request personal passwords for your social media or Google accounts. Client assets are managed strictly via official Partner/Admin permissions. Always verify our official WhatsApp (+91 9242459144)."]
 };
-document.getElementById("lTitle").innerText=L[t][0];document.getElementById("lBody").innerText=L[t][1];
+document.getElementById("lTitle").innerText=L[t][0];
+document.getElementById("lBody").innerText=L[t][1];
 document.getElementById("legModal").classList.add("open");
 }
 
 const clean=s=>s.replace(/[<>]/g,"").trim();
+
 function sendClient(e){
 e.preventDefault();
-const t=`*NEW CLIENT INQUIRY*%0AName: ${encodeURIComponent(clean(bName.value))}%0AWhatsApp: ${encodeURIComponent(clean(bPhone.value))}%0AService: ${encodeURIComponent(bSvc.value)}%0APlan: ${encodeURIComponent(bPlan.value)}%0AGoal: ${encodeURIComponent(clean(bMsg.value))}`;
+const t=`*NEW BUSINESS INQUIRY (SS SERVICE AI)*%0A`+
+`Name: ${encodeURIComponent(clean(bName.value))}%0A`+
+`Phone: ${encodeURIComponent(clean(bPhone.value))}%0A`+
+`Email: ${encodeURIComponent(clean(bEmail.value)||"Not provided")}%0A`+
+`Business: ${encodeURIComponent(clean(bBiz.value))}%0A`+
+`Area: ${encodeURIComponent(bSvc.value)}%0A`+
+`Message: ${encodeURIComponent(clean(bMsg.value))}`;
 window.open(`https://wa.me/${WA}?text=${t}`,"_blank");
 }
-function sendCareer(e){
+
+function sendNetwork(e){
 e.preventDefault();
-const t=`*NEW CAREER APPLICATION*%0AName: ${encodeURIComponent(clean(cName.value))}%0AWhatsApp: ${encodeURIComponent(clean(cPhone.value))}%0ALocation: ${encodeURIComponent(clean(cLoc.value))}%0ARole: ${encodeURIComponent(cRole.value)}%0ASkills: ${encodeURIComponent(clean(cExp.value)||"Fresher")}%0A✅ Agreed: 15-30d Training | Commission-Based (No Work, No Pay) | Team Share Opportunity`;
+const t=`*NETWORK / REFERRAL APPLICATION*%0A`+
+`Name: ${encodeURIComponent(clean(nName.value))}%0A`+
+`Phone: ${encodeURIComponent(clean(nPhone.value))}%0A`+
+`Email: ${encodeURIComponent(clean(nEmail.value))}%0A`+
+`Location: ${encodeURIComponent(clean(nLoc.value))}%0A`+
+`Role: ${encodeURIComponent(nRole.value)}%0A`+
+`Availability: ${encodeURIComponent(nAvail.value)}%0A`+
+`Skills: ${encodeURIComponent(clean(nSkills.value))}%0A`+
+`Portfolio: ${encodeURIComponent(clean(nPort.value)||"None")}%0A`+
+`Note: ${encodeURIComponent(clean(nWhy.value))}`;
 window.open(`https://wa.me/${WA}?text=${t}`,"_blank");
 }
 </script>
